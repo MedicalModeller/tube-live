@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Tube Live (tube.trent-park.org) by TudorDesigns
-     Version: 29 October 2026. Tube (11 lines), Overground (6 lines), DLR, Elizabeth line, Great Northern (via National Rail) and buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with a switch between them; Ko-fi button (ko-fi.com/tudormodeller); GoatCounter visit tracking (tudormodeller.goatcounter.com).
+     Version: 29 October 2026. Tube (11 lines), Overground (6 lines), DLR, Elizabeth line, Great Northern (via National Rail) and buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with a switch between them; Ko-fi and feedback buttons (ko-fi.com/tudormodeller); GoatCounter visit tracking (tudormodeller.goatcounter.com).
      Questions, ideas or bugs: https://github.com/MedicalModeller/tube-live/issues -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Live London Underground train positions on a tube-carriage style strip map for every London Underground, Overground, DLR and Elizabeth line, the Great Northern from Hadley Wood, plus buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with line status and next trains at every station."><link rel="canonical" href="https://tube.trent-park.org/"><meta property="og:title" content="Tube Live: live trains on every Tube, Overground, DLR and Elizabeth line"><meta property="og:description" content="See every train on the line, live, on a strip map like the one in the carriage."><meta property="og:url" content="https://tube.trent-park.org/"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Tube Live: live Tube, Overground, DLR and Elizabeth line train map</title>
@@ -104,7 +104,9 @@ main{padding-block:14px 28px;display:grid;gap:12px}
 .kofi svg{color:var(--line)}
 .kofi:hover{border-color:var(--line)}
 .kofi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.kofibtn{display:inline-block;line-height:0;border-radius:8px}.kofibtn img{height:36px;border:0;display:block}
+.kofibtn{display:inline-block;line-height:0;border-radius:8px}
+.fbbtn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1.5px solid rgba(255,255,255,.85);border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.fbbtn:hover{background:rgba(255,255,255,.15)}.fbbtn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}.kofibtn img{height:36px;border:0;display:block}
 .kofibtn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px);pointer-events:none}
 .sheet .card{pointer-events:auto;margin:0 auto 12px;max-width:440px;width:calc(100% - 2*max(16px,env(safe-area-inset-left,0px)));background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px rgba(10,15,40,.22);padding:14px 16px 16px}
@@ -163,6 +165,7 @@ body[data-line="northern"]{--line:#15151a;--head:#15151a}
       <span id="counts"></span>
       <span id="updated"></span>
       <a id="kofi" class="kofibtn" href="https://ko-fi.com/O3K529OQJO" target="_blank" rel="noopener" title="Tube Live is free to use. If it helps you, a coffee keeps it going."><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a>
+      <a id="feedback" class="fbbtn" href="https://forms.gle/BzYX2rx3Sgv4gb5V9" target="_blank" rel="noopener" title="Spotted a problem or got an idea? Tell us here.">Send feedback</a>
     </div>
   </div>
 </header>
@@ -1129,6 +1132,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("#lines button[data-line]");
   if(b&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"line-"+b.getAttribute("data-line"),title:b.title||b.textContent,event:true});
   if(e.target.closest&&e.target.closest("#wiki")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"wiki-click",title:"Wikipedia link",event:true});
+  if(e.target.closest&&e.target.closest("#feedback")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"feedback-click",title:"Send feedback",event:true});
   if(e.target.closest&&e.target.closest("#kofi")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"kofi-click",title:"Buy me a coffee",event:true});
 });
 /* Public visit total in the header: appears only if "Allow adding visitor counts" is ticked in GoatCounter settings */
