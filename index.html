@@ -273,7 +273,9 @@ var LINES={
     chain(L,["High Street Kensington","Notting Hill Gate","Bayswater","Paddington","Edgware Road"],33,1,1,"Earl's Court");
     chain(L,["West Brompton","Fulham Broadway","Parsons Green","Putney Bridge","East Putney","Southfields","Wimbledon Park","Wimbledon"],34,1,-1,"Earl's Court");
     L.push(["Kensington (Olympia)",32.5,-0.75,"Earl's Court"]);
-    return {name:"District",col:["#00782a","#00782a","#ffffff","#3fbf6a"],stations:L,extra:[],childOrder:{},hrow:100,vw:400,vcx:200,
+    return {name:"District",core:"Embankment",coreSide:"Ealing Broadway",coreOther:"Upminster",destDir:0,destColours:{"Ealing Broadway": "c9", "Richmond": "c6", "Wimbledon": "c2", "Edgware Road": "c7", "Kensington (Olympia)": "c5"},destColoursOther:{"Upminster": "c8", "Barking": "c1", "Tower Hill": "c10"},
+      destKey:[["hdr","Westbound:"],["#8d5a2b","Ealing Broadway"],["#f08a00","Richmond"],["#1f6fd1","Wimbledon"],["#9b4fb5","Edgware Road"],["#f2c500","Kensington (Olympia)"],["hdr","Eastbound:"],["#e75480","Upminster"],["#4fc3f7","Barking"],["#6e7781","Tower Hill"]],
+      col:["#00782a","#00782a","#ffffff","#3fbf6a"],stations:L,extra:[],childOrder:{},hrow:100,vw:400,vcx:200,
       vpos:{"High Street Kensington":[31,-1],"Notting Hill Gate":[30,-1],"Bayswater":[29,-1],"Paddington":[28,-1],"Edgware Road":[27,-1],"Kensington (Olympia)":[33,-1.9],
             "Gunnersbury":[39,0],"Kew Gardens":[40,0],"Richmond":[41,0],"Chiswick Park":[43,-1],"Acton Town":[44,-1],"Ealing Common":[45,-1],"Ealing Broadway":[46,-1]},
       ic:["Upminster","Barking","West Ham","Mile End","Whitechapel","Tower Hill","Monument","Cannon Street","Blackfriars","Embankment","Westminster","Victoria","South Kensington","Gloucester Road","Earl's Court","Hammersmith","Turnham Green","Acton Town","Ealing Broadway","Richmond","Wimbledon","West Brompton","Kensington (Olympia)","Notting Hill Gate","Paddington","Edgware Road"],
@@ -283,7 +285,9 @@ var LINES={
   "hammersmith-city":(function(){
     var L=[];
     chain(L,["Hammersmith","Goldhawk Road","Shepherd's Bush Market","Wood Lane","Latimer Road","Ladbroke Grove","Westbourne Park","Royal Oak","Paddington","Edgware Road","Baker Street","Great Portland Street","Euston Square",KX,"Farringdon","Barbican","Moorgate","Liverpool Street","Aldgate East","Whitechapel","Stepney Green","Mile End","Bow Road","Bromley-by-Bow","West Ham","Plaistow","Upton Park","East Ham","Barking"],0,1,0,null);
-    return {name:"Hammersmith & City",btn:"H&C",col:["#f3a9bb","#f3a9bb","#121835","#f3a9bb"],casing:true,stations:L,extra:[],childOrder:{},flip:true,
+    return {name:"Hammersmith & City",destDir:0,destColours:{"Barking": "c2"},destColoursOther:{"Hammersmith": "c4", "Edgware Road": "c6"},
+      destKey:[["hdr","Eastbound:"],["#1f6fd1","Barking"],["hdr","Westbound:"],["#00873c","Hammersmith"],["#f08a00","Edgware Road"]],
+      btn:"H&C",col:["#f3a9bb","#f3a9bb","#121835","#f3a9bb"],casing:true,stations:L,extra:[],childOrder:{},flip:true,
       ic:["Hammersmith","Paddington","Baker Street",KX,"Farringdon","Moorgate","Liverpool Street","Whitechapel","Mile End","West Ham","Barking"],
       dirs:["Eastbound","Westbound"],legend:["to Barking","to Hammersmith"],labelUp:[],alias:[],
       sim:[["Hammersmith","Barking",12]]};
@@ -295,7 +299,9 @@ var LINES={
     L.push(["Blackfriars",23,0,"Mansion House"]);
     chain(L,["Temple","Embankment","Westminster","St. James's Park","Victoria","Sloane Square","South Kensington","Gloucester Road","High Street Kensington","Notting Hill Gate","Bayswater","Paddington"],22,-1,-1,"Blackfriars");
     var tw={}; tw[PHC]="Paddington"; tw["Paddington"]=PHC;
-    return {name:"Circle",col:["#ffd300","#ffd300","#121835","#ffd300"],casing:true,stations:L,extra:[["Paddington","Edgware Road"]],childOrder:{},flip:true,hrow:90,vw:400,vcx:180,
+    return {name:"Circle",destDir:0,destColours:{"Edgware Road": "c2", "Hammersmith": "c4"},destColoursOther:{"Edgware Road": "c2", "Hammersmith": "c4"},
+      destKey:[["hdr","Both directions:"],["#1f6fd1","Edgware Road"],["#00873c","Hammersmith"]],
+      col:["#ffd300","#ffd300","#121835","#ffd300"],casing:true,stations:L,extra:[["Paddington","Edgware Road"]],childOrder:{},flip:true,hrow:90,vw:400,vcx:180,
       twins:tw, raw:function(name){return (/paddington/i.test(name)&&/h\s*&\s*c|hammersmith/i.test(name))?PHC:null;},
       words:[["outer rail",0],["inner rail",1],["eastbound",0],["westbound",1]],
       ic:["Hammersmith",PHC,"Paddington","Edgware Road","Baker Street",KX,"Farringdon","Moorgate","Liverpool Street","Tower Hill","Monument","Blackfriars","Embankment","Westminster","Victoria","South Kensington","Gloucester Road","Notting Hill Gate"],
@@ -308,7 +314,9 @@ var LINES={
     chain(L,["West Harrow","Rayners Lane","Eastcote","Ruislip Manor","Ruislip","Ickenham","Hillingdon","Uxbridge"],14,1,-1,"Harrow-on-the-Hill");
     chain(L,["North Harrow","Pinner","Northwood Hills","Northwood","Moor Park"],14,1,1,"Harrow-on-the-Hill");
     L.push(["Croxley",19,1.9,"Moor Park"],["Watford",20,1.9,"Croxley"],["Rickmansworth",21,1,"Moor Park"],["Chorleywood",22,1,"Rickmansworth"],["Chalfont & Latimer",23,1,"Chorleywood"],["Chesham",24,1.9,"Chalfont & Latimer"],["Amersham",25,1,"Chalfont & Latimer"]);
-    return {name:"Metropolitan",col:["#9b0056","#9b0056","#ffffff","#e0479b"],stations:L,extra:[],childOrder:{"Moor Park":["Rickmansworth","Croxley"],"Chalfont & Latimer":["Amersham","Chesham"]},
+    return {name:"Metropolitan",core:"Baker Street",coreSide:"Uxbridge",coreOther:"Aldgate",destDir:0,destColours:{"Amersham": "c6", "Chesham": "c5", "Watford": "c4", "Uxbridge": "c2", "Rickmansworth": "c3", "Harrow-on-the-Hill": "c10"},destColoursOther:{"Aldgate": "c1", "Baker Street": "c9"},
+      destKey:[["hdr","Northbound:"],["#f08a00","Amersham"],["#f2c500","Chesham"],["#00873c","Watford"],["#1f6fd1","Uxbridge"],["#00a3a3","Rickmansworth"],["#6e7781","Harrow-on-the-Hill"],["hdr","Southbound:"],["#4fc3f7","Aldgate"],["#8d5a2b","Baker Street"]],
+      col:["#9b0056","#9b0056","#ffffff","#e0479b"],stations:L,extra:[],childOrder:{"Moor Park":["Rickmansworth","Croxley"],"Chalfont & Latimer":["Amersham","Chesham"]},
       hpos:{"Croxley":[19,0.4],"Watford":[20,0.4],"Chesham":[24,0.4]},
       ic:["Liverpool Street","Moorgate","Farringdon",KX,"Baker Street","Finchley Road","Wembley Park","Harrow-on-the-Hill","Rayners Lane","Uxbridge","Rickmansworth","Chorleywood","Chalfont & Latimer","Amersham"],
       dirs:["Northbound","Southbound"],legend:["to Uxbridge, Watford, Chesham and Amersham","to Aldgate and Baker Street"],labelUp:[],alias:[],
@@ -362,7 +370,9 @@ var LINES={
     chain(L,["Stratford","Hackney Wick","Homerton","Hackney Central","Dalston Kingsland","Canonbury","Highbury & Islington","Caledonian Road & Barnsbury","Camden Road","Kentish Town West","Gospel Oak","Hampstead Heath","Finchley Road & Frognal","West Hampstead","Brondesbury","Brondesbury Park","Kensal Rise","Willesden Junction"],0,1,0,null);
     chain(L,["Acton Central","South Acton","Gunnersbury","Kew Gardens","Richmond"],18,1,1,"Willesden Junction");
     chain(L,["Shepherd's Bush","Kensington (Olympia)","West Brompton","Imperial Wharf","Clapham Junction"],18,1,-1,"Willesden Junction");
-    return {name:"Mildmay",col:["#437ec1","#2f68a8","#ffffff","#7aa8e0"],stations:L,extra:[],childOrder:{},vw:400,vcx:180,
+    return {name:"Mildmay",core:"Camden Road",coreSide:"Richmond",coreOther:"Stratford",destDir:0,destColours:{"Richmond": "c4", "Clapham Junction": "c6", "Willesden Junction": "c10"},destColoursOther:{"Stratford": "c8"},
+      destKey:[["hdr","Westbound:"],["#00873c","Richmond"],["#f08a00","Clapham Junction"],["#6e7781","Willesden Junction"],["hdr","Eastbound:"],["#e75480","Stratford"]],
+      col:["#437ec1","#2f68a8","#ffffff","#7aa8e0"],stations:L,extra:[],childOrder:{},vw:400,vcx:180,
       ic:["Stratford","Hackney Central","Dalston Kingsland","Highbury & Islington","Camden Road","Gospel Oak","West Hampstead","Willesden Junction","Gunnersbury","Kew Gardens","Richmond","Shepherd's Bush","Kensington (Olympia)","West Brompton","Clapham Junction"],
       dirs:["Westbound","Eastbound"],legend:["to Richmond and Clapham Junction","to Stratford"],labelUp:[],alias:[["olympia","Kensington (Olympia)"]],
       sim:[["Stratford","Richmond",7],["Stratford","Clapham Junction",6]]};
@@ -383,7 +393,9 @@ var LINES={
     chain(L,["New Cross Gate","Brockley","Honor Oak Park","Forest Hill","Sydenham"],13,1,-1,"Surrey Quays");
     L.push(["Crystal Palace",18,-1.9,"Sydenham"]);
     chain(L,["Penge West","Anerley","Norwood Junction","West Croydon"],19,1,-1,"Sydenham");
-    return {name:"Windrush",col:["#ef4d5e","#c8323f","#ffffff","#ff7a88"],stations:L,extra:[],childOrder:{"Surrey Quays":["New Cross Gate","Queens Road Peckham","New Cross"],"Sydenham":["Penge West","Crystal Palace"]},flip:true,vw:400,vcx:180,
+    return {name:"Windrush",core:"Whitechapel",coreSide:"West Croydon",coreOther:"Highbury & Islington",destDir:0,destColours:{"West Croydon": "c4", "Crystal Palace": "c6", "Clapham Junction": "c2", "New Cross": "c7"},destColoursOther:{"Highbury & Islington": "c1", "Dalston Junction": "c5"},
+      destKey:[["hdr","Southbound:"],["#00873c","West Croydon"],["#f08a00","Crystal Palace"],["#1f6fd1","Clapham Junction"],["#9b4fb5","New Cross"],["hdr","Northbound:"],["#4fc3f7","Highbury & Islington"],["#f2c500","Dalston Junction"]],
+      col:["#ef4d5e","#c8323f","#ffffff","#ff7a88"],stations:L,extra:[],childOrder:{"Surrey Quays":["New Cross Gate","Queens Road Peckham","New Cross"],"Sydenham":["Penge West","Crystal Palace"]},flip:true,vw:400,vcx:180,
       hpos:{"New Cross":[12,0],"Crystal Palace":[18,-0.4],"Queens Road Peckham":[11.6,1],"Peckham Rye":[12.6,1],"Denmark Hill":[13.6,1],"Clapham High Street":[14.6,1],"Wandsworth Road":[15.6,1],"Clapham Junction":[16.6,1]},labelUp:["Crystal Palace"],
       ic:["Highbury & Islington","Dalston Junction","Whitechapel","Shadwell","Canada Water","New Cross","New Cross Gate","Peckham Rye","Denmark Hill","Clapham Junction","Crystal Palace","Norwood Junction","West Croydon"],
       dirs:["Southbound","Northbound"],legend:["to Clapham Junction, New Cross, Crystal Palace and West Croydon","to Highbury & Islington"],alias:[],
