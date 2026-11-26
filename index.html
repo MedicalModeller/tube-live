@@ -454,7 +454,7 @@ var LINES={
       alias:[["heathrow terminals 2 and 3",T23],["heathrow terminals 2 3",T23],["heathrow terminal 2 and 3",T23],["heathrow terminals 123",T23],["heathrow t2 and 3",T23],["terminals 2 and 3",T23],["heathrow t4",T4],["terminal 4",T4],["heathrow t5",T5],["terminal 5",T5]],
       sim:[["Reading","Abbey Wood",4],["Heathrow Terminal 5","Abbey Wood",4],["Paddington","Shenfield",5],["Heathrow Terminal 4","Shenfield",2],["Maidenhead","Shenfield",2]]};
   })(),
-  bus21:busRoute("21",null,{swap:true}), bus30:busRoute("30",null,{outTo:"hackney wick"}), bus38:busRoute("38",null,{swap:true}), bus73:busRoute("73"), bus341:busRoute("341",null,{swap:true}), bus476:busRoute("476",null,{swap:true}), bus76:busRoute("76",null,{swap:true}), bus13:busRoute("13",null,{swap:true}), bus56:busRoute("56",null,{outTo:"whipps cross",legend:["to Whipps Cross Bus Stand","to St Bart's Hospital"]}), bus113:busRoute("113",null,{swap:true}), bus121:busRoute("121",null,{swap:true}), bus141:busRoute("141",null,{swap:true}), bus299:busRoute("299"), bus307:busRoute("307"), bus377:busRoute("377"), busn91:busRoute("N91","n91"),
+  bus21:busRoute("21",null,{swap:true}), bus30:busRoute("30",null,{outTo:"hackney wick"}), bus38:busRoute("38",null,{swap:true}), bus73:busRoute("73"), bus341:busRoute("341",null,{swap:true}), bus476:busRoute("476",null,{swap:true}), bus76:busRoute("76",null,{swap:true}), bus13:busRoute("13",null,{swap:true}), bus56:busRoute("56",null,{outTo:"whipps cross",legend:["to Whipps Cross Bus Stand","to St Bart's Hospital"]}), bus113:busRoute("113",null,{swap:true}), bus121:busRoute("121",null,{swap:true}), bus141:busRoute("141",null,{swap:true}), bus299:busRoute("299"), bus307:busRoute("307"), bus377:busRoute("377"), busn91:busRoute("N91","n91"), bus67:busRoute("67"), bus149:busRoute("149"), bus236:busRoute("236"), bus242:busRoute("242"), bus243:busRoute("243"), bus277:busRoute("277"), bus488:busRoute("488"),
   greatnorthern:(function(){
     var L=[], KGX="London King's Cross";
     chain(L,["Welwyn Garden City","Hatfield","Welham Green","Brookmans Park","Potters Bar","Hadley Wood","New Barnet","Oakleigh Park","New Southgate","Alexandra Palace","Hornsey","Harringay","Finsbury Park"],0,1,0,null);
@@ -520,7 +520,7 @@ var MODES=[
   {id:"dlr",name:"DLR",lines:["dlr"]},
   {id:"elizabeth",name:"Elizabeth",lines:["elizabeth"]},
   {id:"rail",name:"Rail",lines:["greatnorthern"]},
-  {id:"bus",name:"Buses",lines:["bus13","bus21","bus30","bus38","bus56","bus73","bus76","bus113","bus121","bus141","bus299","bus307","bus341","bus377","bus476","busn91"]}];
+  {id:"bus",name:"Buses",lines:["bus13","bus21","bus30","bus38","bus56","bus67","bus73","bus76","bus113","bus121","bus141","bus149","bus236","bus242","bus243","bus277","bus299","bus307","bus341","bus377","bus476","bus488","busn91"]}];
 var LINE_ORDER=[], MODE_OF={};
 MODES.forEach(function(m){m.lines.forEach(function(id){LINE_ORDER.push(id);MODE_OF[id]=m.id;});});
 (function(){
