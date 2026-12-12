@@ -568,7 +568,7 @@ var MODES=[
   {id:"dlr",name:"DLR",lines:["dlr"]},
   {id:"elizabeth",name:"Elizabeth",lines:["elizabeth"]},
   {id:"rail",name:"Rail",lines:["greatnorthern"]},
-  {id:"bus",name:"Buses",lines:["bus13","bus21","bus30","bus38","bus56","bus67","bus73","bus76","bus113","bus121","bus141","bus149","bus236","bus242","bus243","bus277","bus299","bus307","bus341","bus377","bus476","bus488","busn91"]}];
+  {id:"bus",name:"Buses",lines:["bus299","bus13","bus21","bus30","bus38","bus56","bus67","bus73","bus76","bus113","bus121","bus141","bus149","bus236","bus242","bus243","bus277","bus307","bus341","bus377","bus476","bus488","busn91"]}];
 var LINE_ORDER=[], MODE_OF={};
 MODES.forEach(function(m){m.lines.forEach(function(id){LINE_ORDER.push(id);MODE_OF[id]=m.id;});});
 (function(){
@@ -593,7 +593,7 @@ MODES.forEach(function(m){m.lines.forEach(function(id){LINE_ORDER.push(id);MODE_
 })();
 
 /* ---------- Any London bus route, found by number ----------
-   The buttons are the favourites. Any other route typed in the box is added for this visit only.
+   Routes listed in MODES keep their own settings (e.g. inbound/outbound swapped); any other route is made when it's searched for.
    TfL's own list of routes fills the suggestions and is kept for a week. */
 var BUS_FAVS=MODES.filter(function(m){return m.id==="bus";})[0].lines.slice(), BUS_IDS=null;
 function busKey(q){return String(q||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
@@ -605,10 +605,6 @@ function ensureBus(q){
   var c=L.col, st=document.createElement("style");
   st.textContent='body[data-line="'+id+'"]{--line:'+c[0]+';--head:'+c[1]+';--headfg:'+c[2]+'}';
   document.head.appendChild(st);
-  var b=document.createElement("button");
-  b.type="button"; b.id="btn-"+id; b.setAttribute("data-line",id); b.setAttribute("aria-pressed","false");
-  b.title="Bus "+L.btn+" (found by search)"; b.innerHTML='<span class="sw" style="background:'+c[0]+'"></span>'+esc(L.btn);
-  document.getElementById("lines").appendChild(b);
   return id;
 }
 function loadBusList(){
@@ -1158,7 +1154,7 @@ function setLine(id,save){
   var mode=MODE_OF[id], mlines=MODES.filter(function(m){return m.id===mode;})[0].lines;
   document.querySelectorAll("#modes button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mode")===mode));});
   document.querySelectorAll("#lines button").forEach(function(b){b.hidden=mlines.indexOf(b.getAttribute("data-line"))<0;});
-  document.getElementById("lines").hidden=mlines.length<2;
+  document.getElementById("lines").hidden=mlines.length<2||mode==="bus";   /* buses: the search box only */
   document.getElementById("busfind").hidden=mode!=="bus";
   if(mode==="bus"&&!BUS_IDS)loadBusList();
   document.getElementById("lg0").textContent=LINE.dirs[0]+", "+LINE.legend[0];
