@@ -463,17 +463,20 @@ var LINES={
       .forEach(function(r,k,a){at(r[0],r[1],-2,k?a[k-1][0]:"Westferry");});
     [["West Silvertown",10.5],["Pontoon Dock",11.8],["London City Airport",13.1],["King George V",14.4],["Woolwich Arsenal",15.5]]
       .forEach(function(r,k,a){at(r[0],r[1],-1,k?a[k-1][0]:"Canning Town");});
-    [["Star Lane",8.15],["West Ham",9.7],["Abbey Road",11.15],["Stratford High Street",12.4]]
-      .forEach(function(r,k,a){at(r[0],r[1],1,k?a[k-1][0]:"Canning Town");});
-    at("Stratford",14.65,2,"Stratford High Street"); at("Stratford International",16.05,2,"Stratford");
-    [["All Saints",8.15],["Langdon Park",9.5],["Devons Road",10.9],["Bow Church",12.25],["Pudding Mill Lane",13.5]]
-      .forEach(function(r,k,a){at(r[0],r[1],2,k?a[k-1][0]:"Poplar");});
+    /* Basic shape: Bank, Tower Gateway and Stratford International at the left; Beckton, Woolwich Arsenal and Lewisham at the right.
+       Stratford sits top left: one route runs down from it to Poplar, the other along the top and down to Canning Town. */
+    at("Star Lane",6.6,1,"Canning Town"); at("West Ham",5.05,2,"Star Lane"); at("Abbey Road",3.9,2,"West Ham"); at("Stratford High Street",2.7,2,"Abbey Road");
+    at("Stratford",1.5,2,"Stratford High Street"); at("Stratford International",0.4,2,"Stratford");
+    ["All Saints","Langdon Park","Devons Road","Bow Church","Pudding Mill Lane"]
+      .forEach(function(n,k,a){var g=(k+1)/6;at(n,4.6-3.1*g,2*g,k?a[k-1]:"Poplar");});
     var up=["West India Quay","Canary Wharf","Heron Quays","South Quay","Crossharbour","Mudchute","Island Gardens","Cutty Sark","Greenwich","Deptford Bridge","Elverson Road","Lewisham",
-            "West Silvertown","Pontoon Dock","London City Airport","King George V","Woolwich Arsenal"];
-    return {name:"DLR",h1:"DLR",col:["#00a4a7","#00797c","#ffffff","#3fd0d2"],stations:L,extra:[["Poplar","West India Quay"],["Pudding Mill Lane","Stratford"]],childOrder:{"Westferry":["Poplar","West India Quay"],"Canning Town":["Royal Victoria","Star Lane","West Silvertown"]},flip:true,hrow:100,forceH:1150,
+            "West Silvertown","Pontoon Dock","London City Airport","King George V","Woolwich Arsenal","All Saints"];
+    /* the DLR isn't a simple out-and-back line, so trains are coloured by where they're going, whichever way they're heading */
+    var dDLR={"Bank": "c2", "Tower Gateway": "c10", "Lewisham": "c4", "Stratford": "c6", "Stratford International": "c5", "Woolwich Arsenal": "c7", "Beckton": "c8", "Canary Wharf": "c9", "Poplar": "c11"};
+    return {name:"DLR",h1:"DLR",destColours:dDLR,destColoursOther:dDLR,destKey:[["hdr", "Trains to:"], ["#1f6fd1", "Bank"], ["#6e7781", "Tower Gateway"], ["#00873c", "Lewisham"], ["#f08a00", "Stratford"], ["#f2c500", "Stratford International"], ["#9b4fb5", "Woolwich Arsenal"], ["#e75480", "Beckton"], ["#8d5a2b", "Canary Wharf"], ["#7cb342", "Poplar"]],col:["#00a4a7","#00797c","#ffffff","#3fd0d2"],stations:L,extra:[["Poplar","West India Quay"],["Pudding Mill Lane","Stratford"]],childOrder:{"Westferry":["Poplar","West India Quay"],"Canning Town":["Royal Victoria","Star Lane","West Silvertown"]},flip:true,hrow:100,forceH:1150,
       ic:["Bank","Tower Gateway","Shadwell","Limehouse","Canary Wharf","Heron Quays","Greenwich","Lewisham","Canning Town","Custom House","West Ham","Stratford","Stratford International","Woolwich Arsenal","London City Airport"],
       words:[["outbound",0],["inbound",1]],
-      dirs:["Outbound","Inbound"],legend:["away from Bank and Tower Gateway","towards Bank and Tower Gateway"],labelUp:up,alias:[["cutty sark","Cutty Sark"]],
+      dirs:["Outbound","Inbound"],legend:["away from Bank and Tower Gateway","towards Bank and Tower Gateway"],labelUp:up,labelFlat:{"Pudding Mill Lane":[-12,5,"end"],"Westferry":[-6,22,"end"]},alias:[["cutty sark","Cutty Sark"]],
       sim:[["Bank","Lewisham",6],["Stratford","Lewisham",4],["Tower Gateway","Beckton",4],["Bank","Woolwich Arsenal",4],["Stratford International","Woolwich Arsenal",3]]};
   })(),
   elizabeth:(function(){
