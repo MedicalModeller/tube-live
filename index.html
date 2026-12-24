@@ -1,14 +1,15 @@
 <!doctype html>
 <!-- Tube Live (tube.trent-park.org) by TudorDesigns
-     VERSION 57, 24 December 2026 (the total by the buttons now says "visits and clicks", because it counts both).
+     VERSION 58, 24 December 2026 (icon addresses end in ?v=2, so browsers that remembered "no icon" fetch the tab icon afresh).
      When updating, change the number in both places: here and in the "foot" paragraph.
      Tube (11 lines), Overground (6 lines), DLR, Elizabeth line, Great Northern (via National Rail) and buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with a switch between them; Ko-fi and feedback buttons; find any bus route; Save this page button; home-screen icon (ko-fi.com/tudormodeller); GoatCounter visit tracking (tudormodeller.goatcounter.com).
      Questions, ideas or bugs: https://github.com/MedicalModeller/tube-live/issues -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Live London Underground train positions on a tube-carriage style strip map for every London Underground, Overground, DLR and Elizabeth line, the Great Northern from Hadley Wood, plus buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with line status and next trains at every station."><link rel="canonical" href="https://tube.trent-park.org/"><meta property="og:title" content="Tube Live: live trains on every Tube, Overground, DLR and Elizabeth line"><meta property="og:description" content="See every train on the line, live, on a strip map like the one in the carriage."><meta property="og:url" content="https://tube.trent-park.org/"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Tube Live: live Tube, Overground, DLR and Elizabeth line train map</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="shortcut icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,7 +241,7 @@ body[data-line="northern"]{--line:#15151a;--head:#15151a}
     <span id="swipe" hidden>Swipe or scroll the map sideways to see it all</span>
   </div>
   <div class="mapwrap"><div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Strip map with live train positions"></svg></div><div class="loading" id="loading" role="status" hidden><svg class="orbit" viewBox="-15 -15 30 30" width="30" height="30" aria-hidden="true"><circle class="track" r="10"/><circle class="sleepers" r="10"/><g class="rider"><g id="riderTrain"><rect x="-7" y="-14" width="14" height="6.5" rx="2.6" class="body"/><rect x="-5" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="-1.3" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="2.4" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/></g><g id="riderBus" hidden><rect x="-7" y="-15.5" width="14" height="8" rx="1.6" class="body"/><rect x="-5.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="-1.5" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="2.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><circle cx="-4" cy="-7.4" r="1.5" class="wheel"/><circle cx="4" cy="-7.4" r="1.5" class="wheel"/></g></g></svg><span id="loadtext">Loading trains from TfL…</span></div></div>
-  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 57, 24 December 2026.</span></p>
+  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 58, 24 December 2026.</span></p>
 </main>
 
 <aside id="sheet" class="sheet" hidden><div class="card" id="card" role="dialog" aria-live="polite"></div></aside>
