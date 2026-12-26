@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Tube Live (tube.trent-park.org) by TudorDesigns
-     VERSION 60, 24 December 2026 (title and tab icon moved inside <head>, where browsers look for the icon).
+     VERSION 61, 26 December 2026 (clicks on the M25 traffic button and the M25 live link are now counted).
      When updating, change the number in both places: here and in the "foot" paragraph.
      Tube (11 lines), Overground (6 lines), DLR, Elizabeth line, Great Northern (via National Rail) and buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with a switch between them; Ko-fi and feedback buttons; find any bus route; Save this page button; home-screen icon (ko-fi.com/tudormodeller); GoatCounter visit tracking (tudormodeller.goatcounter.com).
      Questions, ideas or bugs: https://github.com/MedicalModeller/tube-live/issues -->
@@ -240,7 +240,7 @@ body[data-line="northern"]{--line:#15151a;--head:#15151a}
     <span id="swipe" hidden>Swipe or scroll the map sideways to see it all</span>
   </div>
   <div class="mapwrap"><div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Strip map with live train positions"></svg></div><div class="loading" id="loading" role="status" hidden><svg class="orbit" viewBox="-15 -15 30 30" width="30" height="30" aria-hidden="true"><circle class="track" r="10"/><circle class="sleepers" r="10"/><g class="rider"><g id="riderTrain"><rect x="-7" y="-14" width="14" height="6.5" rx="2.6" class="body"/><rect x="-5" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="-1.3" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="2.4" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/></g><g id="riderBus" hidden><rect x="-7" y="-15.5" width="14" height="8" rx="1.6" class="body"/><rect x="-5.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="-1.5" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="2.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><circle cx="-4" cy="-7.4" r="1.5" class="wheel"/><circle cx="4" cy="-7.4" r="1.5" class="wheel"/></g></g></svg><span id="loadtext">Loading trains from TfL…</span></div></div>
-  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 60, 24 December 2026.</span></p>
+  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 61, 26 December 2026.</span></p>
 </main>
 
 <aside id="sheet" class="sheet" hidden><div class="card" id="card" role="dialog" aria-live="polite"></div></aside>
@@ -1287,6 +1287,7 @@ window.goatcounter={no_onload:false};
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("#lines button[data-line]");
   if(b&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"line-"+b.getAttribute("data-line"),title:b.title||b.textContent,event:true});
+  if(e.target.closest&&e.target.closest('a[href^="https://m25.trent-park.org"]')&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"m25-click",title:"M25 traffic link",event:true});
   if(e.target.closest&&e.target.closest("#wiki")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"wiki-click",title:"Wikipedia link",event:true});
   if(e.target.closest&&e.target.closest("#feedback")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"feedback-click",title:"Send feedback",event:true});
   if(e.target.closest&&e.target.closest("#kofi")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"kofi-click",title:"Buy me a coffee",event:true});
