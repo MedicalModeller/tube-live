@@ -1,1303 +1,264 @@
-<!doctype html>
-<!-- Tube Live (tube.trent-park.org) by TudorDesigns
-     VERSION 61, 26 December 2026 (clicks on the M25 traffic button and the M25 live link are now counted).
-     When updating, change the number in both places: here and in the "foot" paragraph.
-     Tube (11 lines), Overground (6 lines), DLR, Elizabeth line, Great Northern (via National Rail) and buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with a switch between them; Ko-fi and feedback buttons; find any bus route; Save this page button; home-screen icon (ko-fi.com/tudormodeller); GoatCounter visit tracking (tudormodeller.goatcounter.com).
-     Questions, ideas or bugs: https://github.com/MedicalModeller/tube-live/issues -->
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Live London Underground train positions on a tube-carriage style strip map for every London Underground, Overground, DLR and Elizabeth line, the Great Northern from Hadley Wood, plus buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with line status and next trains at every station."><link rel="canonical" href="https://tube.trent-park.org/"><meta property="og:title" content="Tube Live: live trains on every Tube, Overground, DLR and Elizabeth line"><meta property="og:description" content="See every train on the line, live, on a strip map like the one in the carriage."><meta property="og:url" content="https://tube.trent-park.org/"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Tube Live: live Tube, Overground, DLR and Elizabeth line train map</title>
-<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAHpElEQVR4nO2be3BU1R3HP79zQx6bDa88GMhLQJJAEgUaaSqkIlRL64ORClTG4lBK61iRBO10pHTMVGudEQTEKdOZTtXSijNChKkWOg5vwqOk4pCSkEXSPHjUhIUSEki2u/f0j0BI2F2S3Wz2rm0/f+099/7O+Z7fOeee3zlnr9ArWmwZb05WYs7WUASMBNKA+N5tw0obSCPof4rofaaWbVfrSz7tzUj839Jiz1gzV4u8DGSFWGy4qBHNytaG4i0g2tcDPh0wJP3NsW7xvIcwZcAlhgFBDrsxFrTXL/2H971bSMhYN80UcwuQEjaF4cEpMK+1vmRX98QeDrBnrr5fo/4CDAq7vPDgEtEPttYt33sjocsBsZnrRxu4jwDJlskLD07Dowtbziz/HEB1pmkxtPv9/4HKAySahvwetAAYAPY7hs0HllmtLIykxww9Uum6vKNagRat9S+sVhRuNLwCILb0NwpEyVGrBVmBxpyslGK21UKsQomarTQyzWohVqE1RQpNqtVCLCRVaWGk1SqsQkOqErBbLcQqBOxRVosAEIHXfn4fC+flkmCP7rNdh8vD4uIdbP3zqaDLVkFbhpBHHryTH39/UkCVB4iJNnh3/bf5wZN3BV12RPSA3JzErt9HPj1P+ZGzACglzH00m9SRdso+clDX2AJAXGwUi5/MJ3qQgWEIa1+ZQUqSjVfXHg647IhwgMjNRenLqw+yp7yx67rD5eGnS6ewaNl2PJ6bexoT81L42j2juq5XFBeSnprA0hd34nabfS47IoZAd7pXsvPa9Jnu9nhX8ntzc9n464eIi+17u0ZED+jOvNk5REV1tosS4Rv3ZQLww4V3c6r2EgDxcYPIzU4KSXkSn7nG515ZOFlRXMiK4sJ+57PxgxMBD4GI6AFa978NXl17+Mv7Ejxx0hm0rcejef6l3fz2D8eDsjeih84qDbr0EOGovciQwTGMH5dITLTRZ7sOl4dFy7bz3pbqoMsO+TugtawEAPucNaHMdsCIuGkw3Ph1gFLeZya+0iIN8SHxdrr9OmDGtEx2fTgfp2Mpp48uYVXpdOJiozCM/jvBUAqlhPzxyeTlJKGUYBhCf8eiYQg2WzSrSqdz+ugSnI6l7PpwPvdPzfBr0/MdoEEUfOfhbH63bpaX545VNvHA4+8zd+phNjy7KWCBLVdjmVK8griEVDZueJS8nM5g5lTtJeYv2cq1lkaOrPkVg23tAef99Pon2HKokE82f5eJeT0PtUxTs+i57ZR97ODWGbdnDxAwlPB66X0+u82k/BQWLbiLDw4U0HYtJmCRGz7+OucvJfSoPMC4McN4962HOesczG+2B75D13Yths3lBSxacLdX5bk+BF4vnY7ha1jfmpCbk0Ryos1vYdPvzaDdpXCcC/zosOJUBnnZiT0qf4P88cnkZg3nqOOOgPN1nEuh3aWYfm+632dSkmxM8BE+ezkgBEHZbektf/F9ij1geDmgquYCzc6rfg12lzcQG22SNaop4MIKxjVwwuHsWtR053hVMyccF7knqz7gfLNGNREbbbK7vMHvM00XrlJVc8Er3csBHlPzwkt7ME3vljhW2cQ7m44zr+go8XEdAQtd/M2DDLZ1MH/JViqrm7vSj1c1s/CZP5GW1MKPvnUg4Hzj4zp4fGoF72w6zrFK74YxTc0LpXswfayR/EaCM4syWVFSyMS8FC79q52yjxyUrjpIR4fba20eCBoYZAgeEyZkde4EVTmcKOW95u9OXyJMwxBiY6Io/clUHntoHMOGxvLZ35v45RuH2HXAd+/w6wClxKsXiAz8O8IffQ2xfelWhmD6ca7fQMjXELCq8oHgS7e/yvP/tUA/V4MpU8aQ98xMVFTfl7Ceay7O7q3B8cdy+h37hoCge0DazFzyn30goMoDGHHRZMzKJ+Uro4MtOqQEtSM0Zk4BY+YUdF2bbg9nd1bhcXkAiEtOYEThWNovtvHFoc/R18flsPEjGXLnCADs6cNpqvD611rYCcgBooTsp6aRNjO3R3rL6WZqNpb3eG5E4VjO76vh9Oa/dqUPz01l8ouPXH8oMpbWfXaAijLIfXoGIwrHet3Tt0QYN1rcX3okEZJNUXtaIsmTR+Nx/RsA26ihAAzPT+fyqS+6dn1HfNXbeVYT0CzgbwgEQ21ZBbVlFf3Op78ENAtoU3Py7f2hER4hUVVQ02BtWQUn397frzHd2ngxaNtQEnQccGbnCSrf+gTT7QnIznPNRcOOSpr+Zv0USKScDVqJAq5YLcJCWhRw3moV1iHnFMhZq2VYhz6nRMz9VsuwCq1lrzK1bLNaiFWI4dkmoCU+c201kG21oDBT3VZfMkGBaNGstFpNuDHRP+PmN0Na7JnrDmp0//+o8yVAQ/nV+uIiEH09EhTtFv0E0Nyb8X8BzkGm8dSNDym7QuH2upI6ET0XcFkqb2BxKVM/drnxudM3EnqsBVrrlu9VmhlA4OdekY9TMGddaVzeY9r3WgxdaSgp9xBVKHAorPIGEA3lHqGgtf753bfeu/3H05nr5nR+XaVzBljjQFEtsLK1vqTM3wN92pm0Za6epETN1poikFEanRZpH1poaBXkDOhzWrNPFNva6ko+683uP6Mrl9P9yeSLAAAAAElFTkSuQmCC">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-</head><body>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
-<style>
-/* Layout: an in-carriage strip map for the chosen line. Vertical on phones, horizontal on wide screens. */
-:root{
-  --bg:#f3f4f9; --surface:#ffffff; --fg:#121835; --muted:#596183; --rule:#dde0ec;
-  --line:#0019a8; --head:#0019a8; --headfg:#ffffff; --casing:rgba(18,24,53,.55); --train:#121835; --accent:#f2a900;
-  --good:#11793f; --warn:#a9500b; --bad:#bf2530;
-  --font:"Overpass","Helvetica Neue",Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0a0f22; --surface:#121a35; --fg:#e9ecf8; --muted:#9aa3c6; --rule:#252e52;
-  --line:#6680ff; --casing:transparent; --train:#ffffff; --accent:#ffc63d;
-  --good:#4dc98a; --warn:#f0a35a; --bad:#ff6d73; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0a0f22; --surface:#121a35; --fg:#e9ecf8; --muted:#9aa3c6; --rule:#252e52;
-  --line:#6680ff; --casing:transparent; --train:#ffffff; --accent:#ffc63d;
-  --good:#4dc98a; --warn:#f0a35a; --bad:#ff6d73; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.45}
-.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{background:var(--head);color:var(--headfg)}
-header.top .wrap{padding-block:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
-h1{margin:0;font-weight:800;font-size:1.45rem;letter-spacing:.01em;text-wrap:balance}
-h1 span{font-weight:400;opacity:.8}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.85rem;font-variant-numeric:tabular-nums}
-.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#121835;border-radius:999px;padding:2px 10px 1px;font-weight:600;font-size:.8rem}
-.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,#11793f)}
-.pill.warn{--dot:#c96a12}.pill.bad{--dot:#bf2530}.pill.demo{--dot:#f2a900}
-.notice{background:var(--surface);border-bottom:1px solid var(--rule)}
-.notice .wrap{padding-block:10px;font-size:.88rem;color:var(--muted)}
-.notice b{color:var(--fg)}
-.alert{background:var(--surface);border-bottom:1px solid var(--rule);border-left:5px solid var(--sev,var(--warn))}
-.alert.bad{--sev:var(--bad)}
-.alert .wrap{padding-block:10px;display:grid;gap:6px;font-size:.92rem;max-width:1280px}
-.alert p{margin:0;max-width:80ch;color:var(--bad);font-weight:800}
-.alert b{font-weight:800;color:var(--bad)}
-main{padding-block:14px 28px;display:grid;gap:12px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.84rem;color:var(--muted);align-items:center}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend svg{overflow:visible}
-.mapbox{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding-block:6px;overflow-x:auto}
-.mapwrap{position:relative}
-.loading{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--fg);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px 7px;font-weight:600;font-size:.9rem;box-shadow:0 6px 18px rgba(10,15,40,.15);max-width:calc(100% - 24px);white-space:nowrap}
-.orbit{flex:none;overflow:visible}
-.orbit .track{fill:none;stroke:var(--rule);stroke-width:2}
-.orbit .sleepers{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:1 3.2;opacity:.6}
-.orbit .rider{animation:orbit 1.8s linear infinite;transform-origin:0 0}
-.orbit .body{fill:var(--line);stroke:var(--fg);stroke-width:.6}
-.orbit .win{fill:var(--surface)}
-.orbit .wheel{fill:var(--fg)}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){.orbit .rider{animation:none}}
-#map{display:block;margin:0 auto;width:100%;height:auto}
-#map.v{max-width:430px}
-.seg{stroke:var(--line);fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tick{stroke:var(--line);stroke-linecap:butt}
-.ic{fill:var(--surface);stroke:var(--fg);stroke-width:2.2}
-.lbl{fill:var(--fg);font-size:11.5px;font-family:var(--font);cursor:pointer;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
-.lbl.ic-l{font-weight:600}
-.stn{cursor:pointer}
-.stn:focus{outline:none}
-.stn:focus-visible .hit,.train:focus-visible .hit{stroke:var(--accent);stroke-width:2}
-.stn.sel .lbl{fill:var(--fg);font-weight:800;text-decoration:underline}
-.hit{fill:transparent}
-.train{cursor:pointer;transition:transform 2s linear}
-.train.fresh{transition:none}
-.train path{stroke-width:1.6;stroke-linejoin:round}
-.train.w path{fill:var(--train);stroke:var(--surface);transform:scale(1.3)}
-.train.e path{fill:var(--surface);stroke:var(--train)}
-.train.dk path{fill:#15151a;stroke:#ffffff}
-.train.dm path{fill:#00873c;stroke:#ffffff}
-.train.dt path{fill:#1f6fd1;stroke:#ffffff}
-.train.de path{fill:#9b4fb5;stroke:#ffffff}
-.train.ds path{fill:#4fc3f7;stroke:#ffffff}
-.train.c1 path{fill:#4fc3f7;stroke:#ffffff}.train.c2 path{fill:#1f6fd1;stroke:#ffffff}.train.c3 path{fill:#00a3a3;stroke:#ffffff}
-.train.c4 path{fill:#00873c;stroke:#ffffff}.train.c5 path{fill:#f2c500;stroke:#ffffff}.train.c6 path{fill:#f08a00;stroke:#ffffff}
-.train.c7 path{fill:#9b4fb5;stroke:#ffffff}
-.train.c8 path{fill:#e75480;stroke:#ffffff}.train.c9 path{fill:#8d5a2b;stroke:#ffffff}.train.c10 path{fill:#6e7781;stroke:#ffffff}
-.train.c11 path{fill:#7cb342;stroke:#ffffff}
-.train.dk path,.train.dm path,.train.dt path,.train.de path,.train.ds path,.train[class*=" c"] path{transform:scale(1.3)}
-.train.late path{stroke:#d4351c;stroke-width:2.4}
-.lateTxt{color:var(--bad);font-weight:600}
-.dirgrp.cancelled h3,.cancelled .row b{color:var(--bad)}
-.cancelled .row span{display:grid;gap:2px}
-.cancelled small{color:var(--muted);font-size:.8rem}
-.train.sel path{fill:var(--accent);stroke:var(--fg)}
-.destkey{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
-.destkey .dkh{font-weight:600}.destkey .dkbr{flex-basis:100%;height:0}
-.destkey i{display:inline-block;width:14px;height:8px;border-radius:2px;border:1px solid var(--surface);vertical-align:0;margin-right:5px}
-.train:focus{outline:none}
-@media (prefers-reduced-motion: reduce){.train{transition:none}}
-.foot{margin:0;font-size:.8rem;color:var(--muted);max-width:70ch}
-.support{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.85rem;color:var(--muted)}
-.kofi{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 7px;border-radius:999px;background:var(--surface);border:1.5px solid var(--rule);color:var(--fg);font-weight:800;text-decoration:none}
-.kofi svg{color:var(--line)}
-.kofi:hover{border-color:var(--line)}
-.kofi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.kofibtn{display:inline-block;line-height:0;border-radius:8px}
-.fbbtn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1.5px solid rgba(255,255,255,.85);border-radius:8px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
-button.fbbtn{background:transparent;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-.savedlg{max-width:30rem;width:calc(100% - 2rem);border:0;border-radius:14px;padding:1.2rem 1.3rem;color:#121835;background:#ffffff;box-shadow:0 10px 40px rgba(0,0,0,.35);font-family:var(--font)}
-.savedlg::backdrop{background:rgba(10,15,40,.55)}
-.savedlg h2{margin:0 0 .5rem;font-size:1.25rem}
-.savedlg h3{margin:1rem 0 .4rem;font-size:1rem}
-.savedlg p{margin:.4rem 0;line-height:1.45}
-.savedlg ol{margin:.3rem 0 .6rem;padding-left:1.4rem;line-height:1.5}
-.savedlg li{margin:.25rem 0}
-.savebtns{display:flex;gap:8px;flex-wrap:wrap;margin:.8rem 0 .2rem}
-.savebtns button,.saveclose{font:600 .95rem/1 var(--font);padding:10px 16px;border-radius:999px;border:1.5px solid #121835;background:#121835;color:#ffffff;cursor:pointer}
-#sharelink,.saveclose{background:#ffffff;color:#121835}
-.copymsg{font-weight:600;color:#00703c;min-height:1.2em}
-.linkbox{width:100%;font-size:.9rem;padding:6px 8px;border:1px solid #9aa0ae;border-radius:6px;margin:.2rem 0}
-.saveother{margin:.8rem 0;border-top:1px solid #dfe2ea;padding-top:.6rem}
-.saveother summary{cursor:pointer;font-weight:600}
-.saveclose{margin-top:.6rem}
-.savedlg button:focus-visible,.saveother summary:focus-visible{outline:3px solid #1f6fd1;outline-offset:2px}
-.fbbtn:hover{background:rgba(255,255,255,.15)}.fbbtn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}.kofibtn img{height:36px;border:0;display:block}
-.kofibtn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px);pointer-events:none}
-.sheet .card{pointer-events:auto;margin:0 auto 12px;max-width:440px;width:calc(100% - 2*max(16px,env(safe-area-inset-left,0px)));background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px rgba(10,15,40,.22);padding:14px 16px 16px}
-@media (min-width:900px){.sheet .card{margin-right:max(24px,env(safe-area-inset-right,0px))}}
-.sheet .hd{display:flex;align-items:start;justify-content:space-between;gap:10px}
-.sheet h2{margin:0;font-size:1.1rem;font-weight:800;text-wrap:balance}
-.sheet .sub{color:var(--muted);font-size:.85rem;margin-top:2px}
-.sheet button.x{border:0;background:var(--bg);color:var(--fg);border-radius:8px;width:32px;height:32px;font-size:1.1rem;cursor:pointer;flex:none}
-.sheet button.x:focus-visible{outline:2px solid var(--accent)}
-.rows{display:grid;gap:10px;margin-top:12px}
-.dirgrp h3{margin:0 0 4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.row:first-of-type{border-top:0}
-.row b{font-weight:600}
-.empty{color:var(--muted);font-size:.88rem}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:12px;font-size:.92rem}
-.kv dt{color:var(--muted)}.kv dd{margin:0;min-width:0}
-.wiki{display:inline-block;margin-top:12px;font-weight:600;font-size:.9rem;color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
-.wiki:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-body[data-line="victoria"]{--line:#29b0e8;--head:#1787bd}
-body[data-line="central"]{--line:#d2042d;--head:#b00327}
-body[data-line="northern"]{--line:#15151a;--head:#15151a}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) body[data-line="victoria"]{--line:#62caf5}
-  :root:not([data-theme="light"]) body[data-line="central"]{--line:#ff4d6d}
-  :root:not([data-theme="light"]) body[data-line="northern"]{--line:#cfd3df}}
-:root[data-theme="dark"] body[data-line="victoria"]{--line:#62caf5}
-:root[data-theme="dark"] body[data-line="central"]{--line:#ff4d6d}
-:root[data-theme="dark"] body[data-line="northern"]{--line:#cfd3df}
-.titlebox{display:grid;gap:8px}
-.lines{display:flex;flex-wrap:wrap;gap:6px}
-.lines button{font:600 .8rem/1 var(--font);color:var(--headfg);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:6px 10px 4px;cursor:pointer;opacity:.92}
-.lines button:hover{background:rgba(127,127,127,.22)}
-.lines button[aria-pressed="true"]{background:var(--headfg);color:var(--head);border-color:var(--headfg);opacity:1}
-.lines button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.busfind{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;color:var(--headfg)}
-.busfind[hidden]{display:none}
-.busfind label{font:600 .8rem/1 var(--font);opacity:.92}
-.busfind .bfrow{display:inline-flex;gap:6px;white-space:nowrap}
-.busfind input{font:600 .9rem/1 var(--font);width:7.5em;padding:7px 10px;border-radius:999px;border:1.5px solid var(--headfg);background:#ffffff;color:#121835}
-.busfind button{font:600 .8rem/1 var(--font);color:var(--head);background:var(--headfg);border:1.5px solid var(--headfg);border-radius:999px;padding:7px 12px 6px;cursor:pointer}
-.busfind input:focus-visible,.busfind button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.busmsg{font-size:.8rem;opacity:.95}
-.lines button .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid currentColor}
-.case{stroke:var(--casing);fill:none;stroke-linecap:round;stroke-linejoin:round}
-.modes{display:inline-flex;border:1.5px solid var(--headfg);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
-.modes button{font:800 .88rem/1 var(--font);color:var(--headfg);background:transparent;border:0;padding:8px 14px 6px;cursor:pointer;letter-spacing:.01em}
-.modes button+button{border-left:1.5px solid var(--headfg)}
-.modes button[aria-pressed="true"]{background:var(--headfg);color:var(--head)}
-.modes button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-@media (max-width:480px){.modes button{padding:8px 8px 6px;font-size:.78rem}}
-.modes{overflow-x:auto}
-/* the M25 link sits beside the network switch, in its own box because it opens another site */
-.titlebox{min-width:0;max-width:100%}
-.netrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
-.m25btn{font:800 .88rem/1 var(--font);color:var(--headfg);text-decoration:none;white-space:nowrap;border:1.5px solid var(--headfg);border-radius:10px;padding:8px 14px 6px;letter-spacing:.01em}
-.m25btn:hover{background:var(--headfg);color:var(--head)}
-.m25btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:480px){.m25btn{padding:8px 8px 6px;font-size:.78rem}}
-</style>
+/* Tube Live: Great Northern go-between (Cloudflare Worker)
+   Reads National Rail live departure boards (Rail Data Marketplace, "Live Departure Board" v1.1)
+   for the Welwyn Garden City - Hadley Wood - Moorgate / King's Cross line and the Hertford Loop
+   (Enfield Chase line), and returns the trains
+   in the same shape as TfL's arrival predictions, so Tube Live can place them on its strip map.
 
-<header class="top">
-  <div class="wrap">
-    <div class="titlebox">
-      <h1 id="h1">Piccadilly <span>line live</span></h1>
-      <div class="netrow"><div class="modes" id="modes" role="group" aria-label="Choose a network"></div>
-      <a id="m25link" class="m25btn" href="https://m25.trent-park.org/" title="Live M25 traffic speeds, limits and gantry signs, also by TudorDesigns">M25 traffic</a></div>
-      <div class="lines" id="lines" role="group" aria-label="Choose a line"></div>
-      <form class="busfind" id="busfind" hidden autocomplete="off">
-        <label for="busq">Find any London bus route</label>
-        <span class="bfrow"><input id="busq" list="buslist" placeholder="e.g. 243" maxlength="6" spellcheck="false" autocapitalize="characters" enterkeyhint="go" aria-label="Bus route number"><button type="submit">Show</button></span>
-        <datalist id="buslist"></datalist>
-        <span id="busmsg" class="busmsg" role="status"></span>
-      </form>
-    </div>
-    <div class="meta">
-      <span id="status" class="pill">Connecting</span>
-      <span id="counts"></span>
-      <span id="updated"></span>
-      <a id="kofi" class="kofibtn" href="https://ko-fi.com/O3K529OQJO" target="_blank" rel="noopener" title="Tube Live is free to use. If it helps you, a coffee keeps it going."><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a>
-      <a id="feedback" class="fbbtn" href="https://forms.gle/BzYX2rx3Sgv4gb5V9" target="_blank" rel="noopener" title="Spotted a problem or got an idea? Tell us here.">Send feedback</a>
-      <button type="button" id="savebtn" class="fbbtn" title="Keep a shortcut to this page on your phone or computer">Save this page</button>
-    </div>
-  </div>
-</header>
-<dialog id="savedlg" class="savedlg" aria-labelledby="savetitle">
-  <h2 id="savetitle">Save this page</h2>
-  <p>You're looking at <b id="savewhat"></b>. Save it and you can come straight back here with one tap.</p>
-  <div class="savebtns">
-    <button type="button" id="copylink">Copy the link</button>
-    <button type="button" id="sharelink" hidden>Share…</button>
-  </div>
-  <p id="copymsg" class="copymsg" role="status"></p>
-  <input id="linkbox" class="linkbox" readonly aria-label="Link to this page" hidden>
-  <div id="savehow"></div>
-  <details class="saveother"><summary>Instructions for other phones and computers</summary><div id="saveall"></div></details>
-  <form method="dialog"><button class="saveclose">Close</button></form>
-</dialog>
-<div id="alert" class="alert" hidden role="status"><div class="wrap" id="alertText"></div></div>
-<div id="busnote" class="notice" hidden><div class="wrap"><b>Waiting for TfL.</b> The route hasn't loaded yet. The page keeps trying every 30 seconds, so there's no need to refresh.</div></div>
-<div id="demo" class="notice" hidden><div class="wrap"><b>Showing simulated trains.</b> This preview can't reach TfL's live feed. Open the same page from your own web host (GitHub Pages works) and it switches to real trains automatically.</div></div>
+   Setup in Cloudflare: Settings > Variables and Secrets > add a Secret named RDM_KEY holding your
+   Rail Data Marketplace Consumer key. The key never leaves Cloudflare.
+   By TudorDesigns. */
 
-<main class="wrap">
-  <div class="legend">
-    <span><svg id="lgi0" width="20" height="12" viewBox="-10 -6 20 12" style="transform:rotate(180deg)"><path transform="scale(1.3)" d="M-7,-3.5 L3,-3.5 L7,0 L3,3.5 L-7,3.5 Z" fill="var(--train)" stroke="var(--surface)" stroke-width="1.6"/></svg><span id="lg0">Westbound, to Heathrow and Uxbridge</span></span>
-    <span><svg id="lgi1" width="18" height="10" viewBox="-9 -5 18 10"><path d="M-7,-3.5 L3,-3.5 L7,0 L3,3.5 L-7,3.5 Z" fill="var(--surface)" stroke="var(--train)" stroke-width="1.6"/></svg><span id="lg1">Eastbound, to Cockfosters</span></span>
-    <span id="taphint">Tap a train or a station for details</span>
-    <span id="destkey" class="destkey" hidden></span>
-    <span id="swipe" hidden>Swipe or scroll the map sideways to see it all</span>
-  </div>
-  <div class="mapwrap"><div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Strip map with live train positions"></svg></div><div class="loading" id="loading" role="status" hidden><svg class="orbit" viewBox="-15 -15 30 30" width="30" height="30" aria-hidden="true"><circle class="track" r="10"/><circle class="sleepers" r="10"/><g class="rider"><g id="riderTrain"><rect x="-7" y="-14" width="14" height="6.5" rx="2.6" class="body"/><rect x="-5" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="-1.3" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="2.4" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/></g><g id="riderBus" hidden><rect x="-7" y="-15.5" width="14" height="8" rx="1.6" class="body"/><rect x="-5.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="-1.5" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="2.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><circle cx="-4" cy="-7.4" r="1.5" class="wheel"/><circle cx="4" cy="-7.4" r="1.5" class="wheel"/></g></g></svg><span id="loadtext">Loading trains from TfL…</span></div></div>
-  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 61, 26 December 2026.</span></p>
-</main>
+const BASE = "https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepBoardWithDetails/";
+// What the Live Departure Board tells us: for each train still to leave a station, its expected departure
+// time there and its stops AFTER that station (not where it has already been). So positions are worked out
+// by dead reckoning: the minutes until a train leaves the nearest board station, walked back along the line
+// using typical journey times between neighbouring stations.
+//
+// Boards read. Main line: every Great Northern / Thameslink train calling at Hadley Wood.
+//   HDW Hadley Wood (both directions, the most accurate near Hadley Wood)
+//   FPK Finsbury Park, OLD Old Street, BFR Blackfriars  -> heading into London
+//   HAT Hatfield                                         -> heading out towards Welwyn Garden City
+// Hertford Loop: every train calling at Enfield Chase, read the same way.
+//   ENC Enfield Chase (both directions); FPK, OLD -> into London; BAY Bayford -> out towards Hertford North
+// "via" is the station a filtered board's trains must have called at; it also tells us which line a train is on.
+const BOARDS = [
+  { crs: "HDW", line: "ML" },
+  { crs: "FPK", via: "HDW", line: "ML" }, { crs: "OLD", via: "HDW", line: "ML" }, { crs: "BFR", via: "HDW", line: "ML" },
+  { crs: "HAT", via: "HDW", line: "ML" },
+  { crs: "ENC", line: "HL" },
+  { crs: "FPK", via: "ENC", line: "HL" }, { crs: "OLD", via: "ENC", line: "HL" },
+  { crs: "BAY", via: "ENC", line: "HL" },
+];
+const OPERATORS = { GN: "Great Northern", TL: "Thameslink" };
+const CACHE_SECONDS = 30;
 
-<aside id="sheet" class="sheet" hidden><div class="card" id="card" role="dialog" aria-live="polite"></div></aside>
+// The line, north to south, with typical minutes between neighbouring stops (stopping trains).
+const TRUNK = ["WGC", "HAT", "WMG", "BPK", "PBR", "HDW", "NBA", "OKL", "NSG", "AAP", "HRN", "HGY", "FPK"];
+const BRANCH = { MOG: ["DYP", "HHY", "EXR", "OLD", "MOG"], KGX: ["KGX"], TL: ["STP", "ZFD", "CTK", "BFR"] };
+const HLTRUNK = ["HFN", "BAY", "CUF", "CWH", "GDH", "ENC", "GPK", "WIH", "PAL", "BOP", "AAP", "HRN", "HGY", "FPK"];
+const RUN = { "HFN-BAY": 4, "BAY-CUF": 4, "CUF-CWH": 3, "CWH-GDH": 3, "GDH-ENC": 2, "ENC-GPK": 2, "GPK-WIH": 2, "WIH-PAL": 2,
+  "PAL-BOP": 2, "BOP-AAP": 3, "WGC-HAT": 5, "HAT-WMG": 3, "WMG-BPK": 3, "BPK-PBR": 4, "PBR-HDW": 3, "HDW-NBA": 3, "NBA-OKL": 2, "OKL-NSG": 3,
+  "NSG-AAP": 3, "AAP-HRN": 2, "HRN-HGY": 2, "HGY-FPK": 3, "FPK-DYP": 3, "DYP-HHY": 2, "HHY-EXR": 3, "EXR-OLD": 3, "OLD-MOG": 3,
+  "FPK-KGX": 6, "FPK-STP": 7, "STP-ZFD": 4, "ZFD-CTK": 2, "CTK-BFR": 2 };
+const NAMES = { WGC: "Welwyn Garden City", HAT: "Hatfield", WMG: "Welham Green", BPK: "Brookmans Park", PBR: "Potters Bar", HDW: "Hadley Wood",
+  NBA: "New Barnet", OKL: "Oakleigh Park", NSG: "New Southgate", AAP: "Alexandra Palace", HRN: "Hornsey", HGY: "Harringay", FPK: "Finsbury Park",
+  DYP: "Drayton Park", HHY: "Highbury & Islington", EXR: "Essex Road", OLD: "Old Street", MOG: "Moorgate", KGX: "London King's Cross",
+  STP: "St Pancras International", ZFD: "Farringdon", CTK: "City Thameslink", BFR: "London Blackfriars",
+  BOP: "Bowes Park", PAL: "Palmers Green", WIH: "Winchmore Hill", GPK: "Grange Park", ENC: "Enfield Chase", GDH: "Gordon Hill",
+  CWH: "Crews Hill", CUF: "Cuffley", BAY: "Bayford", HFN: "Hertford North" };
+const NORTH = new Set(["WGC", "HAT", "WMG", "BPK", "PBR", "SVG", "HIT", "LET", "CBG", "PBO", "KBW", "WLW", "RYS", "HFN", "WGN", "GDH", "CUF", "BAY", "WAS"]);
+const run = (a, b) => RUN[a + "-" + b] ?? RUN[b + "-" + a] ?? 3;
 
-<script>
-(function(){
-"use strict";
-var POLL_MS=15000, STATUS_MS=120000, TICK_MS=2000, SEG_SECS=120, OFF=8;
-var KX="King's Cross St. Pancras", T23="Heathrow Terminals 2 & 3", T4="Heathrow Terminal 4", T5="Heathrow Terminal 5";
-
-/* ---------- Line definitions ----------
-   Each station: [name, u (position along the strip), v (branch row), parent (neighbour towards the root end)].
-   "dirs" are TfL's direction words: [away from the root end, towards it]. */
-function busRoute(no,apiId,opt){
-  opt=opt||{};
-  return {outTo:opt.outTo,swap:!!opt.swap,legendFix:opt.legend,name:"Bus "+no,h1:"Bus "+no,btn:no,bus:true,api:apiId||no,dynamic:true,col:["#d42e12","#b0240c","#ffffff","#ff6a4d"],
-    stations:[],extra:[],childOrder:{},flip:true,vw:420,vcx:40,htop:200,maxLbl:26,minStep:21,
-    ic:[],words:[["outbound",0],["inbound",1]],dirs:["Outbound","Inbound"],legend:["loading route","loading route"],labelUp:[],alias:[],sim:[]};
-}
-function chain(list,names,u0,step,v,first){names.forEach(function(n,i){list.push([n,u0+i*step,v,i?names[i-1]:first]);});}
-var LINES={
-  piccadilly:(function(){
-    var L=[];
-    chain(L,["Cockfosters","Oakwood","Southgate","Arnos Grove","Bounds Green","Wood Green","Turnpike Lane","Manor House","Finsbury Park","Arsenal","Holloway Road","Caledonian Road",KX,"Russell Square","Holborn","Covent Garden","Leicester Square","Piccadilly Circus","Green Park","Hyde Park Corner","Knightsbridge","South Kensington","Gloucester Road","Earl's Court","Barons Court","Hammersmith","Turnham Green","Acton Town"],0,1,0,null);
-    chain(L,["South Ealing","Northfields","Boston Manor","Osterley","Hounslow East","Hounslow Central","Hounslow West","Hatton Cross"],28,1,-1,"Acton Town");
-    L.push([T4,36,-1.7,"Hatton Cross"],[T23,37,-1,"Hatton Cross"],[T5,38,-1,T23]);
-    chain(L,["Ealing Common","North Ealing","Park Royal","Alperton","Sudbury Town","Sudbury Hill","South Harrow","Rayners Lane","Eastcote","Ruislip Manor","Ruislip","Ickenham","Hillingdon","Uxbridge"],28,1,1,"Acton Town");
-    var pcW={"Uxbridge":"c8","Rayners Lane":"c3","Northfields":"c9","Acton Town":"c10","Hounslow West":"c7"}; pcW[T5]="c6"; pcW[T4]="c5"; pcW[T23]="c11";
-    return {name:"Piccadilly",core:"Holborn",coreSide:"Uxbridge",coreOther:"Cockfosters",destDir:1,destColours:{"Arnos Grove":"ds","Cockfosters":"dm"},destColoursOther:pcW,
-      destKey:[["hdr","Eastbound:"],["#4fc3f7","Arnos Grove"],["#00873c","Cockfosters"],
-        ["hdr","Westbound:"],["#f08a00","Heathrow T5"],["#f2c500","Heathrow T4"],["#7cb342","Heathrow T2 & 3"],["#e75480","Uxbridge"],["#00a3a3","Rayners Lane"],["#8d5a2b","Northfields"],["#9b4fb5","Hounslow West"],["#6e7781","Acton Town"]],
-      col:["#0019a8","#0019a8","#ffffff","#6680ff"],stations:L,extra:[[T4,T23]],childOrder:{"Hatton Cross":[T23,T4]},
-      ic:["Finsbury Park",KX,"Holborn","Leicester Square","Piccadilly Circus","Green Park","South Kensington","Gloucester Road","Earl's Court","Barons Court","Hammersmith","Turnham Green","Acton Town","Ealing Common","Rayners Lane","Uxbridge",T23,T5],
-      dirs:["Westbound","Eastbound"],legend:["to Heathrow and Uxbridge","to Cockfosters"],
-      labelUp:[T23,T5],
-      alias:[["heathrow terminals 2 and 3",T23],["heathrow terminals 2 3",T23],["heathrow terminal 2 and 3",T23],["heathrow terminals 123",T23],["heathrow t2 and 3",T23],["terminals 2 and 3",T23],["heathrow t4",T4],["terminal 4",T4],["heathrow t5",T5],["terminal 5",T5]],
-      sim:[["Cockfosters",T5,10],["Cockfosters",T4,7],["Cockfosters","Uxbridge",8],["Arnos Grove","Northfields",6],["Cockfosters","Rayners Lane",5]]};
-  })(),
-  victoria:(function(){
-    var L=[];
-    chain(L,["Walthamstow Central","Blackhorse Road","Tottenham Hale","Seven Sisters","Finsbury Park","Highbury & Islington",KX,"Euston","Warren Street","Oxford Circus","Green Park","Victoria","Pimlico","Vauxhall","Stockwell","Brixton"],0,1,0,null);
-    return {name:"Victoria",col:["#29b0e8","#1787bd","#ffffff","#62caf5"],stations:L,extra:[],childOrder:{},
-      ic:["Walthamstow Central","Blackhorse Road","Tottenham Hale","Seven Sisters","Finsbury Park","Highbury & Islington",KX,"Euston","Warren Street","Oxford Circus","Green Park","Victoria","Vauxhall","Stockwell","Brixton"],
-      dirs:["Southbound","Northbound"],legend:["to Brixton","to Walthamstow Central"],labelUp:[],
-      alias:[["walthamstow","Walthamstow Central"],["highbury","Highbury & Islington"]],
-      sim:[["Walthamstow Central","Brixton",16],["Seven Sisters","Brixton",3]]};
-  })(),
-  northern:(function(){
-    var L=[], EB="Euston (Bank)", EC="Euston (CX)";
-    chain(L,["High Barnet","Totteridge & Whetstone","Woodside Park","West Finchley"],-1,1,1,null);
-    L.push(["Finchley Central",4,1,"West Finchley"],["Mill Hill East",3,1.9,"Finchley Central"]);
-    chain(L,["East Finchley","Highgate","Archway","Tufnell Park","Kentish Town"],5,1,1,"Finchley Central");
-    L.push(["Camden Town",10,0,"Kentish Town"]);
-    chain(L,["Chalk Farm","Belsize Park","Hampstead","Golders Green","Brent Cross","Hendon Central","Colindale","Burnt Oak","Edgware"],9,-1,-1,"Camden Town");
-    chain(L,[EB,KX,"Angel","Old Street","Moorgate","Bank","London Bridge","Borough","Elephant & Castle"],11,1,1,"Camden Town");
-    chain(L,["Mornington Crescent",EC,"Warren Street","Goodge Street","Tottenham Court Road","Leicester Square","Charing Cross","Embankment","Waterloo"],11,1,-1,"Camden Town");
-    L.push(["Kennington",20,0,"Elephant & Castle"]);
-    chain(L,["Oval","Stockwell","Clapham North","Clapham Common","Clapham South","Balham","Tooting Bec","Tooting Broadway","Colliers Wood","South Wimbledon","Morden"],21,1,0,"Kennington");
-    chain(L,["Nine Elms","Battersea Power Station"],21,1,-1,"Kennington");
-    var split={}; split[EB]={bank:EB,cx:EC}; split[EC]={bank:EB,cx:EC};
-    return {name:"Northern",core:"Camden Town",coreSide:"Morden",coreOther:"Edgware",destDir:0,
-      destColours:{"Morden":"c2","Battersea Power Station":"c8","Kennington":"c10"},
-      destColoursOther:{"Edgware":"c4","High Barnet":"c6","Mill Hill East":"c7","Golders Green":"c11","East Finchley":"c5","Kennington":"c10"},
-      destKey:[["hdr","Southbound:"],["#1f6fd1","Morden"],["#e75480","Battersea Power Station"],["#6e7781","Kennington"],
-        ["hdr","Northbound:"],["#00873c","Edgware"],["#f08a00","High Barnet"],["#9b4fb5","Mill Hill East"],["#7cb342","Golders Green"],["#f2c500","East Finchley"],["#6e7781","Kennington"]],
-      col:["#15151a","#15151a","#ffffff","#cfd3df"],stations:L,extra:[["Waterloo","Kennington"]],childOrder:{},
-      ic:["Kentish Town",EB,EC,KX,"Old Street","Moorgate","Bank","London Bridge","Elephant & Castle","Warren Street","Tottenham Court Road","Leicester Square","Charing Cross","Embankment","Waterloo","Stockwell","Balham"],
-      dirs:["Southbound","Northbound"],legend:["to Morden and Battersea","to Edgware, High Barnet and Mill Hill East"],labelUp:[],
-      alias:[["euston",EB],["battersea","Battersea Power Station"],["totteridge","Totteridge & Whetstone"]],
-      split:split, vw:400, vcx:180, hpos:{"Mill Hill East":[3,0.4]},labelFlat:{"Kennington":[12,4],"Camden Town":[12,4]},
-      branch:{cx:["Mornington Crescent","Warren Street","Goodge Street","Tottenham Court Road","Leicester Square","Charing Cross","Embankment","Waterloo","Nine Elms","Battersea Power Station"],
-              bank:[KX,"Angel","Old Street","Moorgate","Bank","London Bridge","Borough","Elephant & Castle"]},
-      sim:[["High Barnet","Morden",7],["Edgware","Morden",7],["Edgware","Battersea Power Station",5],["High Barnet","Battersea Power Station",4],["Mill Hill East","Kennington",2]]};
-  })(),
-  bakerloo:(function(){
-    var L=[];
-    chain(L,["Harrow & Wealdstone","Kenton","South Kenton","North Wembley","Wembley Central","Stonebridge Park","Harlesden","Willesden Junction","Kensal Green","Queen's Park","Kilburn Park","Maida Vale","Warwick Avenue","Paddington","Edgware Road","Marylebone","Baker Street","Regent's Park","Oxford Circus","Piccadilly Circus","Charing Cross","Embankment","Waterloo","Lambeth North","Elephant & Castle"],0,1,0,null);
-    return {name:"Bakerloo",col:["#b36305","#9a5404","#ffffff","#e0913f"],stations:L,extra:[],childOrder:{},flip:true,
-      ic:["Harrow & Wealdstone","Wembley Central","Willesden Junction","Queen's Park","Paddington","Marylebone","Baker Street","Oxford Circus","Piccadilly Circus","Charing Cross","Embankment","Waterloo","Elephant & Castle"],
-      dirs:["Southbound","Northbound"],legend:["to Elephant & Castle","to Harrow & Wealdstone"],labelUp:[],alias:[],
-      sim:[["Harrow & Wealdstone","Elephant & Castle",7],["Queen's Park","Elephant & Castle",9]]};
-  })(),
-  district:(function(){
-    var L=[];
-    chain(L,["Upminster","Upminster Bridge","Hornchurch","Elm Park","Dagenham East","Dagenham Heathway","Becontree","Upney","Barking","East Ham","Upton Park","Plaistow","West Ham","Bromley-by-Bow","Bow Road","Mile End","Stepney Green","Whitechapel","Aldgate East","Tower Hill","Monument","Cannon Street","Mansion House","Blackfriars","Temple","Embankment","Westminster","St. James's Park","Victoria","Sloane Square","South Kensington","Gloucester Road","Earl's Court"],0,1,0,null);
-    chain(L,["West Kensington","Barons Court","Hammersmith","Ravenscourt Park","Stamford Brook","Turnham Green","Chiswick Park","Acton Town","Ealing Common","Ealing Broadway"],33,1,0,"Earl's Court");
-    chain(L,["Gunnersbury","Kew Gardens","Richmond"],39,1,1,"Turnham Green");
-    chain(L,["High Street Kensington","Notting Hill Gate","Bayswater","Paddington","Edgware Road"],33,1,1,"Earl's Court");
-    chain(L,["West Brompton","Fulham Broadway","Parsons Green","Putney Bridge","East Putney","Southfields","Wimbledon Park","Wimbledon"],34,1,-1,"Earl's Court");
-    L.push(["Kensington (Olympia)",32.5,-0.75,"Earl's Court"]);
-    return {name:"District",core:"Embankment",coreSide:"Ealing Broadway",coreOther:"Upminster",destDir:0,destColours:{"Ealing Broadway": "c9", "Richmond": "c6", "Wimbledon": "c2", "Edgware Road": "c7", "Kensington (Olympia)": "c5"},destColoursOther:{"Upminster": "c8", "Barking": "c1", "Tower Hill": "c10"},
-      destKey:[["hdr","Westbound:"],["#8d5a2b","Ealing Broadway"],["#f08a00","Richmond"],["#1f6fd1","Wimbledon"],["#9b4fb5","Edgware Road"],["#f2c500","Kensington (Olympia)"],["hdr","Eastbound:"],["#e75480","Upminster"],["#4fc3f7","Barking"],["#6e7781","Tower Hill"]],
-      col:["#00782a","#00782a","#ffffff","#3fbf6a"],stations:L,extra:[],childOrder:{},hrow:100,vw:400,vcx:200,
-      vpos:{"High Street Kensington":[31,-1],"Notting Hill Gate":[30,-1],"Bayswater":[29,-1],"Paddington":[28,-1],"Edgware Road":[27,-1],"Kensington (Olympia)":[33,-1.9],
-            "Gunnersbury":[39,0],"Kew Gardens":[40,0],"Richmond":[41,0],"Chiswick Park":[43,-1],"Acton Town":[44,-1],"Ealing Common":[45,-1],"Ealing Broadway":[46,-1]},
-      ic:["Upminster","Barking","West Ham","Mile End","Whitechapel","Tower Hill","Monument","Cannon Street","Blackfriars","Embankment","Westminster","Victoria","South Kensington","Gloucester Road","Earl's Court","Hammersmith","Turnham Green","Acton Town","Ealing Broadway","Richmond","Wimbledon","West Brompton","Kensington (Olympia)","Notting Hill Gate","Paddington","Edgware Road"],
-      dirs:["Westbound","Eastbound"],legend:["to Ealing, Richmond, Wimbledon and Edgware Road","to Upminster"],labelUp:[],alias:[["olympia","Kensington (Olympia)"]],
-      sim:[["Upminster","Richmond",5],["Upminster","Ealing Broadway",6],["Upminster","Wimbledon",6],["Edgware Road","Wimbledon",6],["Barking","Ealing Broadway",3],["High Street Kensington","Kensington (Olympia)",1]]};
-  })(),
-  "hammersmith-city":(function(){
-    var L=[];
-    chain(L,["Hammersmith","Goldhawk Road","Shepherd's Bush Market","Wood Lane","Latimer Road","Ladbroke Grove","Westbourne Park","Royal Oak","Paddington","Edgware Road","Baker Street","Great Portland Street","Euston Square",KX,"Farringdon","Barbican","Moorgate","Liverpool Street","Aldgate East","Whitechapel","Stepney Green","Mile End","Bow Road","Bromley-by-Bow","West Ham","Plaistow","Upton Park","East Ham","Barking"],0,1,0,null);
-    return {name:"Hammersmith & City",destDir:0,destColours:{"Barking": "c2"},destColoursOther:{"Hammersmith": "c4", "Edgware Road": "c6"},
-      destKey:[["hdr","Eastbound:"],["#1f6fd1","Barking"],["hdr","Westbound:"],["#00873c","Hammersmith"],["#f08a00","Edgware Road"]],
-      btn:"H&C",col:["#f3a9bb","#f3a9bb","#121835","#f3a9bb"],casing:true,stations:L,extra:[],childOrder:{},flip:true,
-      ic:["Hammersmith","Paddington","Baker Street",KX,"Farringdon","Moorgate","Liverpool Street","Whitechapel","Mile End","West Ham","Barking"],
-      dirs:["Eastbound","Westbound"],legend:["to Barking","to Hammersmith"],labelUp:[],alias:[],
-      sim:[["Hammersmith","Barking",12]]};
-  })(),
-  circle:(function(){
-    var L=[], PHC="Paddington (H&C)";
-    chain(L,["Hammersmith","Goldhawk Road","Shepherd's Bush Market","Wood Lane","Latimer Road","Ladbroke Grove","Westbourne Park","Royal Oak",PHC,"Edgware Road"],0,1,0,null);
-    chain(L,["Baker Street","Great Portland Street","Euston Square",KX,"Farringdon","Barbican","Moorgate","Liverpool Street","Aldgate","Tower Hill","Monument","Cannon Street","Mansion House"],10,1,1,"Edgware Road");
-    L.push(["Blackfriars",23,0,"Mansion House"]);
-    chain(L,["Temple","Embankment","Westminster","St. James's Park","Victoria","Sloane Square","South Kensington","Gloucester Road","High Street Kensington","Notting Hill Gate","Bayswater","Paddington"],22,-1,-1,"Blackfriars");
-    var tw={}; tw[PHC]="Paddington"; tw["Paddington"]=PHC;
-    return {name:"Circle",destDir:0,destColours:{"Edgware Road": "c2", "Hammersmith": "c4"},destColoursOther:{"Edgware Road": "c2", "Hammersmith": "c4"},
-      destKey:[["hdr","Both directions:"],["#1f6fd1","Edgware Road"],["#00873c","Hammersmith"]],
-      col:["#ffd300","#ffd300","#121835","#ffd300"],casing:true,stations:L,extra:[["Paddington","Edgware Road"]],childOrder:{},flip:true,hrow:90,vw:400,vcx:180,
-      twins:tw, raw:function(name){return (/paddington/i.test(name)&&/h\s*&\s*c|hammersmith/i.test(name))?PHC:null;},
-      words:[["outer rail",0],["inner rail",1],["eastbound",0],["westbound",1]],
-      ic:["Hammersmith",PHC,"Paddington","Edgware Road","Baker Street",KX,"Farringdon","Moorgate","Liverpool Street","Tower Hill","Monument","Blackfriars","Embankment","Westminster","Victoria","South Kensington","Gloucester Road","Notting Hill Gate"],
-      dirs:["Clockwise","Anticlockwise"],legend:["Hammersmith to Edgware Road via King's Cross and Victoria","Edgware Road to Hammersmith via Victoria and King's Cross"],labelUp:[],alias:[],
-      sim:[["Hammersmith","Edgware Road",9,["Edgware Road","Tower Hill","Victoria","Paddington"]]]};
-  })(),
-  metropolitan:(function(){
-    var L=[];
-    chain(L,["Aldgate","Liverpool Street","Moorgate","Barbican","Farringdon",KX,"Euston Square","Great Portland Street","Baker Street","Finchley Road","Wembley Park","Preston Road","Northwick Park","Harrow-on-the-Hill"],0,1,0,null);
-    chain(L,["West Harrow","Rayners Lane","Eastcote","Ruislip Manor","Ruislip","Ickenham","Hillingdon","Uxbridge"],14,1,-1,"Harrow-on-the-Hill");
-    chain(L,["North Harrow","Pinner","Northwood Hills","Northwood","Moor Park"],14,1,1,"Harrow-on-the-Hill");
-    L.push(["Croxley",19,1.9,"Moor Park"],["Watford",20,1.9,"Croxley"],["Rickmansworth",21,1,"Moor Park"],["Chorleywood",22,1,"Rickmansworth"],["Chalfont & Latimer",23,1,"Chorleywood"],["Chesham",24,1.9,"Chalfont & Latimer"],["Amersham",25,1,"Chalfont & Latimer"]);
-    return {name:"Metropolitan",core:"Baker Street",coreSide:"Uxbridge",coreOther:"Aldgate",destDir:0,destColours:{"Amersham": "c6", "Chesham": "c5", "Watford": "c4", "Uxbridge": "c2", "Rickmansworth": "c3", "Harrow-on-the-Hill": "c10"},destColoursOther:{"Aldgate": "c1", "Baker Street": "c9"},
-      destKey:[["hdr","Northbound:"],["#f08a00","Amersham"],["#f2c500","Chesham"],["#00873c","Watford"],["#1f6fd1","Uxbridge"],["#00a3a3","Rickmansworth"],["#6e7781","Harrow-on-the-Hill"],["hdr","Southbound:"],["#4fc3f7","Aldgate"],["#8d5a2b","Baker Street"]],
-      col:["#9b0056","#9b0056","#ffffff","#e0479b"],stations:L,extra:[],childOrder:{"Moor Park":["Rickmansworth","Croxley"],"Chalfont & Latimer":["Amersham","Chesham"]},
-      hpos:{"Croxley":[19,0.4],"Watford":[20,0.4],"Chesham":[24,0.4]},
-      ic:["Liverpool Street","Moorgate","Farringdon",KX,"Baker Street","Finchley Road","Wembley Park","Harrow-on-the-Hill","Rayners Lane","Uxbridge","Rickmansworth","Chorleywood","Chalfont & Latimer","Amersham"],
-      dirs:["Northbound","Southbound"],legend:["to Uxbridge, Watford, Chesham and Amersham","to Aldgate and Baker Street"],labelUp:[],alias:[],
-      sim:[["Aldgate","Amersham",4],["Aldgate","Uxbridge",6],["Baker Street","Watford",4],["Harrow-on-the-Hill","Chesham",2],["Baker Street","Amersham",2]]};
-  })(),
-  jubilee:(function(){
-    var L=[];
-    chain(L,["Stanmore","Canons Park","Queensbury","Kingsbury","Wembley Park","Neasden","Dollis Hill","Willesden Green","Kilburn","West Hampstead","Finchley Road","Swiss Cottage","St. John's Wood","Baker Street","Bond Street","Green Park","Westminster","Waterloo","Southwark","London Bridge","Bermondsey","Canada Water","Canary Wharf","North Greenwich","Canning Town","West Ham","Stratford"],0,1,0,null);
-    return {name:"Jubilee",col:["#a0a5a9","#6b7378","#ffffff","#c3c8cc"],stations:L,extra:[],childOrder:{},flip:true,
-      words:[["eastbound",0],["southbound",0],["westbound",1],["northbound",1]],
-      ic:["Wembley Park","West Hampstead","Finchley Road","Baker Street","Bond Street","Green Park","Westminster","Waterloo","Southwark","London Bridge","Canada Water","Canary Wharf","Canning Town","West Ham","Stratford"],
-      dirs:["Eastbound","Westbound"],legend:["to Stratford","to Stanmore"],labelUp:[],alias:[],
-      sim:[["Stanmore","Stratford",14],["Willesden Green","North Greenwich",4]]};
-  })(),
-  "waterloo-city":(function(){
-    var L=[["Waterloo",0,0,null],["Bank",1,0,"Waterloo"]];
-    return {name:"Waterloo & City",btn:"W&C",col:["#95cdba","#95cdba","#121835","#95cdba"],casing:true,stations:L,extra:[],childOrder:{},flip:true,
-      ic:["Waterloo","Bank"],dirs:["Eastbound","Westbound"],legend:["to Bank","to Waterloo"],labelUp:[],alias:[],
-      sim:[["Waterloo","Bank",3]]};
-  })(),
-  weaver:(function(){
-    var L=[];
-    L.push(["Enfield Town",2,-1,null],["Bush Hill Park",3,-1,"Enfield Town"]);
-    chain(L,["Edmonton Green","Silver Street","White Hart Lane","Bruce Grove","Seven Sisters","Stamford Hill","Stoke Newington","Rectory Road","Hackney Downs","London Fields","Cambridge Heath","Bethnal Green","Liverpool Street"],4,1,0,"Bush Hill Park");
-    chain(L,["Southbury","Turkey Street","Theobalds Grove","Cheshunt"],3,-1,1,"Edmonton Green");
-    chain(L,["Clapton","St James Street","Walthamstow Central","Wood Street","Highams Park","Chingford"],11,-1,-1,"Hackney Downs");
-    return {name:"Weaver",hub:"Liverpool Street",destDir:1,destColours:{"Cheshunt":"dt","Enfield Town":"de","Chingford":"dm"},
-      destKey:[["#1f6fd1","To Cheshunt"],["#9b4fb5","To Enfield Town"],["#00873c","To Chingford"]],
-      col:["#972861","#972861","#ffffff","#d05a95"],stations:L,extra:[],childOrder:{"Edmonton Green":["Silver Street","Southbury"],"Hackney Downs":["London Fields","Clapton"]},flip:true,vw:400,vcx:180,
-      ic:["Liverpool Street","Hackney Downs","Seven Sisters","Walthamstow Central","Cheshunt","Edmonton Green"],
-      dirs:["Southbound","Northbound"],legend:["to Liverpool Street","to Enfield Town, Cheshunt and Chingford"],labelUp:[],alias:[["st james st","St James Street"]],
-      sim:[["Enfield Town","Liverpool Street",5],["Cheshunt","Liverpool Street",3],["Chingford","Liverpool Street",5]]};
-  })(),
-  liberty:(function(){
-    var L=[["Romford",0,0,null],["Emerson Park",1,0,"Romford"],["Upminster",2,0,"Emerson Park"]];
-    return {name:"Liberty",col:["#676767","#5a5a5a","#ffffff","#a9a9a9"],stations:L,extra:[],childOrder:{},flip:true,
-      ic:["Romford","Upminster"],words:[["eastbound",0],["southbound",0],["westbound",1],["northbound",1]],
-      dirs:["Eastbound","Westbound"],legend:["to Upminster","to Romford"],labelUp:[],alias:[],
-      sim:[["Romford","Upminster",2]]};
-  })(),
-  lioness:(function(){
-    var L=[];
-    chain(L,["Watford Junction","Watford High Street","Bushey","Carpenders Park","Hatch End","Headstone Lane","Harrow & Wealdstone","Kenton","South Kenton","North Wembley","Wembley Central","Stonebridge Park","Harlesden","Willesden Junction","Kensal Green","Queen's Park","Kilburn High Road","South Hampstead","Euston"],0,1,0,null);
-    return {name:"Lioness",col:["#f1b41c","#f1b41c","#121835","#f1b41c"],casing:true,stations:L,extra:[],childOrder:{},flip:true,
-      ic:["Watford Junction","Bushey","Harrow & Wealdstone","Wembley Central","Willesden Junction","Queen's Park","Euston"],
-      dirs:["Southbound","Northbound"],legend:["to Euston","to Watford Junction"],labelUp:[],alias:[],
-      sim:[["Watford Junction","Euston",8]]};
-  })(),
-  mildmay:(function(){
-    var L=[];
-    chain(L,["Stratford","Hackney Wick","Homerton","Hackney Central","Dalston Kingsland","Canonbury","Highbury & Islington","Caledonian Road & Barnsbury","Camden Road","Kentish Town West","Gospel Oak","Hampstead Heath","Finchley Road & Frognal","West Hampstead","Brondesbury","Brondesbury Park","Kensal Rise","Willesden Junction"],0,1,0,null);
-    chain(L,["Acton Central","South Acton","Gunnersbury","Kew Gardens","Richmond"],18,1,1,"Willesden Junction");
-    chain(L,["Shepherd's Bush","Kensington (Olympia)","West Brompton","Imperial Wharf","Clapham Junction"],18,1,-1,"Willesden Junction");
-    return {name:"Mildmay",core:"Camden Road",coreSide:"Richmond",coreOther:"Stratford",destDir:0,destColours:{"Richmond": "c4", "Clapham Junction": "c6", "Willesden Junction": "c10"},destColoursOther:{"Stratford": "c8"},
-      destKey:[["hdr","Westbound:"],["#00873c","Richmond"],["#f08a00","Clapham Junction"],["#6e7781","Willesden Junction"],["hdr","Eastbound:"],["#e75480","Stratford"]],
-      col:["#437ec1","#2f68a8","#ffffff","#7aa8e0"],stations:L,extra:[],childOrder:{},vw:400,vcx:180,
-      ic:["Stratford","Hackney Central","Dalston Kingsland","Highbury & Islington","Camden Road","Gospel Oak","West Hampstead","Willesden Junction","Gunnersbury","Kew Gardens","Richmond","Shepherd's Bush","Kensington (Olympia)","West Brompton","Clapham Junction"],
-      dirs:["Westbound","Eastbound"],legend:["to Richmond and Clapham Junction","to Stratford"],labelUp:[],alias:[["olympia","Kensington (Olympia)"]],
-      sim:[["Stratford","Richmond",7],["Stratford","Clapham Junction",6]]};
-  })(),
-  suffragette:(function(){
-    var L=[];
-    chain(L,["Gospel Oak","Upper Holloway","Crouch Hill","Harringay Green Lanes","South Tottenham","Blackhorse Road","Walthamstow Queen's Road","Leyton Midland Road","Leytonstone High Road","Wanstead Park","Woodgrange Park","Barking","Barking Riverside"],0,1,0,null);
-    return {name:"Suffragette",col:["#39b97a","#23915c","#ffffff","#5fd39a"],stations:L,extra:[],childOrder:{},flip:true,
-      ic:["Gospel Oak","Blackhorse Road","Barking"],
-      dirs:["Eastbound","Westbound"],legend:["to Barking Riverside","to Gospel Oak"],labelUp:[],alias:[],
-      sim:[["Gospel Oak","Barking Riverside",6]]};
-  })(),
-  windrush:(function(){
-    var L=[];
-    chain(L,["Highbury & Islington","Canonbury","Dalston Junction","Haggerston","Hoxton","Shoreditch High Street","Whitechapel","Shadwell","Wapping","Rotherhithe","Canada Water","Surrey Quays"],0,1,0,null);
-    L.push(["New Cross",12,-1.9,"Surrey Quays"]);
-    chain(L,["Queens Road Peckham","Peckham Rye","Denmark Hill","Clapham High Street","Wandsworth Road","Clapham Junction"],12,1,1,"Surrey Quays");
-    chain(L,["New Cross Gate","Brockley","Honor Oak Park","Forest Hill","Sydenham"],13,1,-1,"Surrey Quays");
-    L.push(["Crystal Palace",18,-1.9,"Sydenham"]);
-    chain(L,["Penge West","Anerley","Norwood Junction","West Croydon"],19,1,-1,"Sydenham");
-    return {name:"Windrush",core:"Whitechapel",coreSide:"West Croydon",coreOther:"Highbury & Islington",destDir:0,destColours:{"West Croydon": "c4", "Crystal Palace": "c6", "Clapham Junction": "c2", "New Cross": "c7"},destColoursOther:{"Highbury & Islington": "c1", "Dalston Junction": "c5"},
-      destKey:[["hdr","Southbound:"],["#00873c","West Croydon"],["#f08a00","Crystal Palace"],["#1f6fd1","Clapham Junction"],["#9b4fb5","New Cross"],["hdr","Northbound:"],["#4fc3f7","Highbury & Islington"],["#f2c500","Dalston Junction"]],
-      col:["#ef4d5e","#c8323f","#ffffff","#ff7a88"],stations:L,extra:[],childOrder:{"Surrey Quays":["New Cross Gate","Queens Road Peckham","New Cross"],"Sydenham":["Penge West","Crystal Palace"]},flip:true,vw:400,vcx:180,
-      hpos:{"New Cross":[12,0],"Crystal Palace":[18,-0.4],"Queens Road Peckham":[11.6,1],"Peckham Rye":[12.6,1],"Denmark Hill":[13.6,1],"Clapham High Street":[14.6,1],"Wandsworth Road":[15.6,1],"Clapham Junction":[16.6,1]},labelUp:["Crystal Palace"],
-      ic:["Highbury & Islington","Dalston Junction","Whitechapel","Shadwell","Canada Water","New Cross","New Cross Gate","Peckham Rye","Denmark Hill","Clapham Junction","Crystal Palace","Norwood Junction","West Croydon"],
-      dirs:["Southbound","Northbound"],legend:["to Clapham Junction, New Cross, Crystal Palace and West Croydon","to Highbury & Islington"],alias:[],
-      sim:[["Highbury & Islington","West Croydon",5],["Highbury & Islington","Crystal Palace",4],["Dalston Junction","New Cross",3],["Dalston Junction","Clapham Junction",4]]};
-  })(),
-  dlr:(function(){
-    /* Laid out like TfL's DLR diagram: Bank to Beckton across the middle, the two Stratford routes above,
-       Woolwich and Lewisham below. Positions are along the strip (u) and row (v). */
-    var L=[];
-    function at(n,u,v,parent){L.push([n,u,v,parent]);}
-    at("Bank",0,0,null); at("Shadwell",1.6,0,"Bank"); at("Limehouse",2.55,0,"Shadwell"); at("Westferry",3.55,0,"Limehouse");
-    at("Tower Gateway",0.6,0.6,"Shadwell");
-    at("Poplar",4.6,0,"Westferry"); at("Blackwall",5.7,0,"Poplar"); at("East India",6.5,0,"Blackwall"); at("Canning Town",8.15,0,"East India");
-    [["Royal Victoria",9.05],["Custom House",10.05],["Prince Regent",11],["Royal Albert",12.05],["Beckton Park",13],["Cyprus",14.05],["Gallions Reach",15.05],["Beckton",16.05]]
-      .forEach(function(r,k,a){at(r[0],r[1],0,k?a[k-1][0]:"Canning Town");});
-    [["West India Quay",6.45],["Canary Wharf",7.35],["Heron Quays",8.05],["South Quay",8.7],["Crossharbour",9.6],["Mudchute",10.7],["Island Gardens",11.6],["Cutty Sark",12.55],["Greenwich",13.6],["Deptford Bridge",14.4],["Elverson Road",15.25],["Lewisham",16.05]]
-      .forEach(function(r,k,a){at(r[0],r[1],-2,k?a[k-1][0]:"Westferry");});
-    [["West Silvertown",10.5],["Pontoon Dock",11.8],["London City Airport",13.1],["King George V",14.4],["Woolwich Arsenal",15.5]]
-      .forEach(function(r,k,a){at(r[0],r[1],-1,k?a[k-1][0]:"Canning Town");});
-    /* Basic shape: Bank, Tower Gateway and Stratford International at the left; Beckton, Woolwich Arsenal and Lewisham at the right.
-       Stratford sits top left: one route runs down from it to Poplar, the other along the top and down to Canning Town. */
-    at("Star Lane",6.6,1,"Canning Town"); at("West Ham",5.05,2,"Star Lane"); at("Abbey Road",3.9,2,"West Ham"); at("Stratford High Street",2.7,2,"Abbey Road");
-    at("Stratford",1.5,2,"Stratford High Street"); at("Stratford International",0.4,2,"Stratford");
-    ["All Saints","Langdon Park","Devons Road","Bow Church","Pudding Mill Lane"]
-      .forEach(function(n,k,a){var g=(k+1)/6;at(n,4.6-3.1*g,2*g,k?a[k-1]:"Poplar");});
-    var up=["West India Quay","Canary Wharf","Heron Quays","South Quay","Crossharbour","Mudchute","Island Gardens","Cutty Sark","Greenwich","Deptford Bridge","Elverson Road","Lewisham",
-            "West Silvertown","Pontoon Dock","London City Airport","King George V","Woolwich Arsenal","All Saints"];
-    /* the DLR isn't a simple out-and-back line, so trains are coloured by where they're going, whichever way they're heading */
-    var dDLR={"Bank": "c2", "Tower Gateway": "c10", "Lewisham": "c4", "Stratford": "c6", "Stratford International": "c5", "Woolwich Arsenal": "c7", "Beckton": "c8", "Canary Wharf": "c9", "Poplar": "c11"};
-    return {name:"DLR",h1:"DLR",destColours:dDLR,destColoursOther:dDLR,destKey:[["hdr", "Trains to:"], ["#1f6fd1", "Bank"], ["#6e7781", "Tower Gateway"], ["#00873c", "Lewisham"], ["#f08a00", "Stratford"], ["#f2c500", "Stratford International"], ["#9b4fb5", "Woolwich Arsenal"], ["#e75480", "Beckton"], ["#8d5a2b", "Canary Wharf"], ["#7cb342", "Poplar"]],col:["#00a4a7","#00797c","#ffffff","#3fd0d2"],stations:L,extra:[["Poplar","West India Quay"],["Pudding Mill Lane","Stratford"]],childOrder:{"Westferry":["Poplar","West India Quay"],"Canning Town":["Royal Victoria","Star Lane","West Silvertown"]},flip:true,hrow:100,forceH:1150,
-      ic:["Bank","Tower Gateway","Shadwell","Limehouse","Canary Wharf","Heron Quays","Greenwich","Lewisham","Canning Town","Custom House","West Ham","Stratford","Stratford International","Woolwich Arsenal","London City Airport"],
-      words:[["outbound",0],["inbound",1]],
-      dirs:["Outbound","Inbound"],legend:["away from Bank and Tower Gateway","towards Bank and Tower Gateway"],labelUp:up,labelFlat:{"Pudding Mill Lane":[-12,5,"end"],"Westferry":[-6,22,"end"]},alias:[["cutty sark","Cutty Sark"]],
-      sim:[["Bank","Lewisham",6],["Stratford","Lewisham",4],["Tower Gateway","Beckton",4],["Bank","Woolwich Arsenal",4],["Stratford International","Woolwich Arsenal",3]]};
-  })(),
-  elizabeth:(function(){
-    var L=[];
-    chain(L,["Reading","Twyford","Maidenhead","Taplow","Burnham","Slough","Langley","Iver","West Drayton","Hayes & Harlington","Southall","Hanwell","West Ealing","Ealing Broadway","Acton Main Line","Paddington","Bond Street","Tottenham Court Road","Farringdon","Liverpool Street","Whitechapel"],0,1,0,null);
-    L.push([T23,10,-1,"Hayes & Harlington"],[T5,12,-1,T23],[T4,11,-1.9,T23]);
-    chain(L,["Stratford","Maryland","Forest Gate","Manor Park","Ilford","Seven Kings","Goodmayes","Chadwell Heath","Romford","Gidea Park","Harold Wood","Brentwood","Shenfield"],21,1,1,"Whitechapel");
-    chain(L,["Canary Wharf","Custom House","Woolwich","Abbey Wood"],21,1,-1,"Whitechapel");
-    var co={"Hayes & Harlington":["Southall",T23],"Whitechapel":["Stratford","Canary Wharf"]}; co[T23]=[T5,T4];
-    /* Wide screens follow the layout of TfL's own Elizabeth line diagram: Reading comes in on a diagonal to Slough,
-       Heathrow hangs below Hayes & Harlington (T4 to the left, T5 underneath), Shenfield rises above, Abbey Wood drops below. */
-    var hp={};
-    ["Reading","Twyford","Maidenhead","Taplow","Burnham"].forEach(function(n,i){hp[n]=[i,1.25-i*0.25];});
-    hp[T23]=[6.2,-1]; hp[T4]=[3.7,-1.9]; hp[T5]=[6.2,-1.9];   /* Heathrow spur leaves Hayes & Harlington at 45 degrees */
-    ["Stratford","Maryland","Forest Gate","Manor Park","Ilford","Seven Kings","Goodmayes","Chadwell Heath","Romford","Gidea Park","Harold Wood","Brentwood","Shenfield"].forEach(function(n,i){hp[n]=[22+i,1];});
-    ["Canary Wharf","Custom House","Woolwich","Abbey Wood"].forEach(function(n,i){hp[n]=[21+i,-1];});
-    var lfE={}; lfE[T23]=[12,4];
-    var dcW={"Reading":"c3","Maidenhead":"c1","Paddington":"c8","Liverpool Street":"c10"}; dcW[T5]="c6"; dcW[T4]="c5";
-    return {name:"Elizabeth",core:"Farringdon",coreSide:"Abbey Wood",coreOther:"Reading",destDir:0,
-      destColours:{"Abbey Wood":"c2","Shenfield":"c4","Gidea Park":"c11"}, destColoursOther:dcW,
-      destKey:[["hdr","Eastbound:"],["#1f6fd1","Abbey Wood"],["#00873c","Shenfield"],["#7cb342","Gidea Park"],
-        ["hdr","Westbound:"],["#f08a00","Heathrow T5"],["#f2c500","Heathrow T4"],["#00a3a3","Reading"],["#4fc3f7","Maidenhead"],["#e75480","Paddington"],["#6e7781","Liverpool Street"]],
-      col:["#6950a1","#5a4390","#ffffff","#a08bd6"],stations:L,extra:[],childOrder:co,flip:true,vw:400,vcx:180,hpos:hp,hrow:90,labelFlat:lfE,
-      ic:["Reading","Slough",T23,T4,T5,"Ealing Broadway","Paddington","Bond Street","Tottenham Court Road","Farringdon","Liverpool Street","Whitechapel","Stratford","Romford","Shenfield","Canary Wharf","Custom House","Woolwich","Abbey Wood"],
-      dirs:["Eastbound","Westbound"],legend:["to Abbey Wood and Shenfield","to Reading and Heathrow"],labelUp:["Burnham"],
-      alias:[["heathrow terminals 2 and 3",T23],["heathrow terminals 2 3",T23],["heathrow terminal 2 and 3",T23],["heathrow terminals 123",T23],["heathrow t2 and 3",T23],["terminals 2 and 3",T23],["heathrow t4",T4],["terminal 4",T4],["heathrow t5",T5],["terminal 5",T5]],
-      sim:[["Reading","Abbey Wood",4],["Heathrow Terminal 5","Abbey Wood",4],["Paddington","Shenfield",5],["Heathrow Terminal 4","Shenfield",2],["Maidenhead","Shenfield",2]]};
-  })(),
-  bus21:busRoute("21",null,{swap:true}), bus30:busRoute("30",null,{outTo:"hackney wick"}), bus38:busRoute("38",null,{swap:true}), bus73:busRoute("73"), bus341:busRoute("341",null,{swap:true}), bus476:busRoute("476",null,{swap:true}), bus76:busRoute("76",null,{swap:true}), bus13:busRoute("13",null,{swap:true}), bus56:busRoute("56",null,{outTo:"whipps cross",legend:["to Whipps Cross Bus Stand","to St Bart's Hospital"]}), bus113:busRoute("113",null,{swap:true}), bus121:busRoute("121",null,{swap:true}), bus141:busRoute("141",null,{swap:true}), bus299:busRoute("299"), bus307:busRoute("307"), bus377:busRoute("377"), busn91:busRoute("N91","n91"), bus67:busRoute("67"), bus149:busRoute("149"), bus236:busRoute("236"), bus242:busRoute("242"), bus243:busRoute("243"), bus277:busRoute("277"), bus488:busRoute("488"),
-  greatnorthern:(function(){
-    var L=[], KGX="London King's Cross";
-    chain(L,["Welwyn Garden City","Hatfield","Welham Green","Brookmans Park","Potters Bar","Hadley Wood","New Barnet","Oakleigh Park","New Southgate","Alexandra Palace","Hornsey","Harringay","Finsbury Park"],0,1,0,null);
-    /* King's Cross climbs steeply and Thameslink leaves at a shallow angle, so the Finsbury Park label sits in the gap between them */
-    L.push([KGX,12.9,2.2,"Finsbury Park"]);
-    chain(L,["St Pancras International","Farringdon","City Thameslink","London Blackfriars"],13.5,1,1,"Finsbury Park");
-    chain(L,["Drayton Park","Highbury & Islington","Essex Road","Old Street","Moorgate"],13,1,-1,"Finsbury Park");
-    /* The Hertford Loop (Enfield Chase line) leaves the main line just north of Alexandra Palace and runs back under it */
-    var HL=["Bowes Park","Palmers Green","Winchmore Hill","Grange Park","Enfield Chase","Gordon Hill","Crews Hill","Cuffley","Bayford","Hertford North"];
-    chain(L,HL,8,-1,-1,"Alexandra Palace");
-    /* National Rail station codes, so trains from the go-between land on the right stop */
-    /* Wide screens: King's Cross climbs at 45 degrees, Moorgate runs straight on, Thameslink drops at 45 degrees. */
-    var hpGN={}; hpGN[KGX]=[13,1];
-    ["Drayton Park","Highbury & Islington","Essex Road","Old Street","Moorgate"].forEach(function(n,i){hpGN[n]=[13+i,0];});
-    ["St Pancras International","Farringdon","City Thameslink","London Blackfriars"].forEach(function(n,i){hpGN[n]=[13+i,-1];});
-    /* Phones: the same shape turned upright. Moorgate carries straight down (a longer first step leaves room for the
-       King's Cross label), King's Cross angles off to the right at 45 degrees, Thameslink angles left then runs down. */
-    var vpGN={}; vpGN[KGX]=[13.33,1];
-    ["Drayton Park","Highbury & Islington","Essex Road","Old Street","Moorgate"].forEach(function(n,i){vpGN[n]=[14+i,0];});
-    ["St Pancras International","Farringdon","City Thameslink","London Blackfriars"].forEach(function(n,i){vpGN[n]=[13.33+i,-1];});
-    var crs={WGC:"Welwyn Garden City",HAT:"Hatfield",WMG:"Welham Green",BPK:"Brookmans Park",PBR:"Potters Bar",HDW:"Hadley Wood",NBA:"New Barnet",
-      OKL:"Oakleigh Park",NSG:"New Southgate",AAP:"Alexandra Palace",HRN:"Hornsey",HGY:"Harringay",FPK:"Finsbury Park",KGX:KGX,
-      DYP:"Drayton Park",HHY:"Highbury & Islington",EXR:"Essex Road",OLD:"Old Street",MOG:"Moorgate",
-      STP:"St Pancras International",ZFD:"Farringdon",CTK:"City Thameslink",BFR:"London Blackfriars",
-      BOP:"Bowes Park",PAL:"Palmers Green",WIH:"Winchmore Hill",GPK:"Grange Park",ENC:"Enfield Chase",GDH:"Gordon Hill",
-      CWH:"Crews Hill",CUF:"Cuffley",BAY:"Bayford",HFN:"Hertford North"};
-    return {name:"Great Northern & Thameslink",h1:"Hadley Wood & Enfield Chase",col:["#3d5a80","#2f4a6d","#ffffff","#8fb0d9"],stations:L,extra:[],childOrder:{"Finsbury Park":["Drayton Park","St Pancras International",KGX]},flip:true,vw:420,vcx:210,hpos:hpGN,vpos:vpGN,labelEnd:{"Finsbury Park":[-7,13]},
-      rail:true, destColours:(function(){var d={_other:"dt"};d[KGX]="dk";d["Moorgate"]="dm";return d;})(),
-      destColoursOther:{"Welwyn Garden City":"c6","Hatfield":"c6","Gordon Hill":"c7","Hertford North":"c7","Stevenage":"c7","Watton-at-Stone":"c7","Cuffley":"c7"},
-      destKey:[["hdr","To London:"],["#15151a","King's Cross"],["#00873c","Moorgate"],["#1f6fd1","Thameslink via Blackfriars"],["late","Red edge: running late"],
-        ["hdr","Heading out:"],["#9b4fb5","Via Enfield Chase (Gordon Hill, Hertford North, Stevenage)"],["#f08a00","Via Hadley Wood (Welwyn Garden City)"]], arrUrl:"https://gn-trains.tudordesigns.workers.dev/", statusId:"great-northern", idMap:crs,
-      ic:["Welwyn Garden City","Hatfield","Hadley Wood","New Barnet","Alexandra Palace","Finsbury Park",KGX,"Highbury & Islington","Old Street","Moorgate","St Pancras International","Farringdon","City Thameslink","London Blackfriars","Gordon Hill","Hertford North"],
-      words:[["southbound",0],["northbound",1]],
-      dirs:["Southbound","Northbound"],legend:["to Moorgate, King's Cross and Thameslink","to Welwyn Garden City, Gordon Hill and Hertford North"],labelUp:[],
-      alias:[["london kings cross",KGX],["kings cross",KGX],["hatfield herts","Hatfield"],["st pancras","St Pancras International"],["st pancras intl","St Pancras International"],["blackfriars","London Blackfriars"]],
-      sim:[["Hertford North","Moorgate",3],["Gordon Hill","Moorgate",1],["Welwyn Garden City","Moorgate",5],["Welwyn Garden City",KGX,2],["Welwyn Garden City","London Blackfriars",3]]};
-  })(),
-  central:(function(){
-    var L=[];
-    chain(L,["Epping","Theydon Bois","Debden","Loughton","Buckhurst Hill","Woodford"],0,1,1,null);
-    L.push(["South Woodford",9,1,"Woodford"],["Snaresbrook",12.5,1,"South Woodford"],["Leytonstone",16,0,"Snaresbrook"]);
-    chain(L,["Leyton","Stratford","Mile End","Bethnal Green","Liverpool Street","Bank","St. Paul's","Chancery Lane","Holborn","Tottenham Court Road","Oxford Circus","Bond Street","Marble Arch","Lancaster Gate","Queensway","Notting Hill Gate","Holland Park","Shepherd's Bush","White City","East Acton","North Acton"],17,1,0,"Leytonstone");
-    chain(L,["Hanger Lane","Perivale","Greenford","Northolt","South Ruislip","Ruislip Gardens","West Ruislip"],38,1,1,"North Acton");
-    chain(L,["West Acton","Ealing Broadway"],38,1,-1,"North Acton");
-    chain(L,["Wanstead","Redbridge","Gants Hill","Newbury Park","Barkingside","Fairlop","Hainault","Grange Hill","Chigwell","Roding Valley"],15,-1,-1,"Leytonstone");
-    return {name:"Central",wiki:true,core:"Bank",coreSide:"West Ruislip",coreOther:"Epping",destDir:1,
-      destColours:{"Woodford":"c1","Loughton":"c2","Debden":"c3","Epping":"c4","Newbury Park":"c5","Hainault":"c6","Grange Hill":"c7"},
-      destColoursOther:{"West Ruislip":"c8","Ealing Broadway":"c9","Northolt":"c10","White City":"c11"},
-      destKey:[["hdr","Eastbound:"],["#4fc3f7","Woodford"],["#1f6fd1","Loughton"],["#00a3a3","Debden"],["#00873c","Epping"],["#f2c500","Newbury Park"],["#f08a00","Hainault"],["#9b4fb5","Grange Hill"],
-        ["hdr","Westbound:"],["#e75480","West Ruislip"],["#8d5a2b","Ealing Broadway"],["#6e7781","Northolt"],["#7cb342","White City"]],
-      col:["#d2042d","#b00327","#ffffff","#ff4d6d"],stations:L,extra:[["Roding Valley","Woodford"]],childOrder:{},
-      ic:["Stratford","Mile End","Liverpool Street","Bank","Holborn","Tottenham Court Road","Oxford Circus","Bond Street","Notting Hill Gate","Shepherd's Bush","Greenford","South Ruislip","West Ruislip","Ealing Broadway"],
-      dirs:["Westbound","Eastbound"],legend:["to Ealing Broadway and West Ruislip","to Epping and Hainault"],labelUp:[],
-      alias:[["shepherds bush central","Shepherd's Bush"]],
-      sim:[["Epping","West Ruislip",8],["Epping","Ealing Broadway",8],["Hainault","Ealing Broadway",7],["Woodford","Hainault",2],["Loughton","White City",3]]};
-  })()
-};
-var SHORT={}; SHORT[T23]="Heathrow T2 & 3"; SHORT[T4]="Heathrow T4"; SHORT[T5]="Heathrow T5"; SHORT[KX]="King's Cross St Pancras"; SHORT["Euston (Bank)"]="Euston"; SHORT["Euston (CX)"]="Euston"; SHORT["Battersea Power Station"]="Battersea Power Stn"; SHORT["Paddington (H&C)"]="Paddington"; SHORT["Kensington (Olympia)"]="Kensington Olympia";
-function short(n){return SHORT[n]||n;}
-var MODES=[
-  {id:"tube",name:"Tube",lines:["bakerloo","central","circle","district","hammersmith-city","jubilee","metropolitan","northern","piccadilly","victoria","waterloo-city"]},
-  {id:"overground",name:"Overground",lines:["liberty","lioness","mildmay","suffragette","weaver","windrush"]},
-  {id:"dlr",name:"DLR",lines:["dlr"]},
-  {id:"elizabeth",name:"Elizabeth",lines:["elizabeth"]},
-  {id:"rail",name:"Rail",lines:["greatnorthern"]},
-  {id:"bus",name:"Buses",lines:["bus299","bus13","bus21","bus30","bus38","bus56","bus67","bus73","bus76","bus113","bus121","bus141","bus149","bus236","bus242","bus243","bus277","bus307","bus341","bus377","bus476","bus488","busn91"]}];
-var LINE_ORDER=[], MODE_OF={};
-MODES.forEach(function(m){m.lines.forEach(function(id){LINE_ORDER.push(id);MODE_OF[id]=m.id;});});
-(function(){
-  var css="", dk="";
-  LINE_ORDER.forEach(function(id){var c=LINES[id].col;css+='body[data-line="'+id+'"]{--line:'+c[0]+';--head:'+c[1]+';--headfg:'+c[2]+'}\n';dk+='body[data-line="'+id+'"]{--line:'+c[3]+'}';});
-  var st=document.createElement("style");
-  st.textContent=css+'@media (prefers-color-scheme: dark){'+dk.replace(/body\[/g,':root:not([data-theme="light"]) body[')+'}'+dk.replace(/body\[/g,':root[data-theme="dark"] body[');
-  document.head.appendChild(st);
-  var mbox=document.getElementById("modes");
-  MODES.forEach(function(m){
-    var b=document.createElement("button"); b.type="button"; b.id="mode-"+m.id; b.setAttribute("data-mode",m.id); b.setAttribute("aria-pressed","false"); b.textContent=m.name;
-    mbox.appendChild(b);
-  });
-  var box=document.getElementById("lines");
-  LINE_ORDER.forEach(function(id){
-    var L=LINES[id], b=document.createElement("button");
-    b.type="button"; b.id="btn-"+id; b.setAttribute("data-line",id); b.setAttribute("aria-pressed","false");
-    if(L.btn){b.title=L.name+" line";b.setAttribute("aria-label",L.name+" line");}
-    b.innerHTML='<span class="sw" style="background:'+L.col[0]+'"></span>'+esc(L.btn||L.name);
-    box.appendChild(b);
-  });
-})();
-
-/* ---------- Any London bus route, found by number ----------
-   Routes listed in MODES keep their own settings (e.g. inbound/outbound swapped); any other route is made when it's searched for.
-   TfL's own list of routes fills the suggestions and is kept for a week. */
-var BUS_FAVS=MODES.filter(function(m){return m.id==="bus";})[0].lines.slice(), BUS_IDS=null;
-function busKey(q){return String(q||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
-function ensureBus(q){
-  var k=busKey(q); if(!k)return null;
-  var id="bus"+k; if(LINES[id])return id;
-  var L=busRoute(k.toUpperCase(),k); LINES[id]=L; MODE_OF[id]="bus"; LINE_ORDER.push(id);
-  MODES.filter(function(m){return m.id==="bus";})[0].lines.push(id);
-  var c=L.col, st=document.createElement("style");
-  st.textContent='body[data-line="'+id+'"]{--line:'+c[0]+';--head:'+c[1]+';--headfg:'+c[2]+'}';
-  document.head.appendChild(st);
-  return id;
-}
-function loadBusList(){
-  try{var c=JSON.parse(localStorage.getItem("tube-live-busroutes")||"null");if(c&&Date.now()-c.t<7*864e5&&c.ids.length>100){BUS_IDS=c.ids;fillBusList();return;}}catch(e){}
-  fetch("https://api.tfl.gov.uk/Line/Mode/bus").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(a){
-    var ids=a.map(function(x){return busKey(x.id);}).filter(Boolean);
-    ids.sort(function(x,y){var nx=parseInt(x.replace(/^\D+/,""),10)||0, ny=parseInt(y.replace(/^\D+/,""),10)||0, px=x.replace(/\d.*$/,""), py=y.replace(/\d.*$/,"");return px<py?-1:px>py?1:nx-ny;});
-    if(ids.length>100){BUS_IDS=ids;try{localStorage.setItem("tube-live-busroutes",JSON.stringify({t:Date.now(),ids:ids}));}catch(e){}fillBusList();}
-  }).catch(function(){});
-}
-function fillBusList(){
-  document.getElementById("buslist").innerHTML=BUS_IDS.map(function(k){return '<option value="'+k.toUpperCase()+'">';}).join("");
-}
-document.getElementById("busfind").addEventListener("submit",function(e){
-  e.preventDefault();
-  var inp=document.getElementById("busq"), msg=document.getElementById("busmsg"), k=busKey(inp.value);
-  msg.textContent="";
-  if(!k){msg.textContent="Type a route number, e.g. 243";return;}
-  if(BUS_IDS&&BUS_IDS.indexOf(k)<0){msg.textContent="There's no London bus route "+k.toUpperCase()+".";return;}
-  var id=ensureBus(k); inp.value=""; inp.blur();
-  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"bus-search-"+k,title:"Bus search "+k.toUpperCase(),event:true});
-  if(id!==LINE_ID)setLine(id,true);
-});
-
-/* ---------- Current network (rebuilt when the line changes) ---------- */
-var minU0=0, LINE=null, LINE_ID="", S={}, ORDER=[], EDGES=[], NB={}, DEPTH={}, MAXD=0, NH={}, IC=new Set(), ALIAS={}, ALIAS_KEYS=[], WORDS=["westbound","eastbound","northbound","southbound"];
-function norm(s){return String(s||"").toLowerCase().replace(/\([^)]*\)/g," ").replace(/underground station|tube station|rail station|dlr station/g," ").replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();}
-function buildNetwork(id){
-  LINE_ID=id; LINE=LINES[id]; S={}; ORDER=[]; EDGES=[]; NB={}; DEPTH={}; NH={};
-  LINE.stations.forEach(function(r){S[r[0]]={n:r[0],u:r[1],v:r[2],parent:r[3],children:[]};ORDER.push(r[0]);NB[r[0]]=[];});
-  var minU=Infinity; ORDER.forEach(function(n){minU=Math.min(minU,S[n].u);}); ORDER.forEach(function(n){S[n].u-=minU;}); minU0=minU;
-  ORDER.forEach(function(n){var p=S[n].parent;if(p){S[p].children.push(n);EDGES.push([p,n]);}});
-  Object.keys(LINE.childOrder).forEach(function(k){S[k].children=LINE.childOrder[k].slice();});
-  LINE.extra.forEach(function(e){EDGES.push(e);});
-  EDGES.forEach(function(e){NB[e[0]].push(e[1]);NB[e[1]].push(e[0]);});
-  MAXD=0; ORDER.forEach(function(n){var d=0,a=S[n].parent;while(a){d++;a=S[a].parent;}DEPTH[n]=d;MAXD=Math.max(MAXD,d);});
-  ORDER.forEach(function(src){ // next hop from src towards every station
-    var hop={}, q=[src], seen={}; seen[src]=1;
-    NB[src].forEach(function(n){hop[n]=n;seen[n]=1;q.push(n);});
-    q.shift();
-    while(q.length){var c=q.shift();NB[c].forEach(function(n){if(!seen[n]){seen[n]=1;hop[n]=hop[c];q.push(n);}});}
-    NH[src]=hop;
-  });
-  IC=new Set(LINE.ic);
-  ALIAS={}; ORDER.forEach(function(n){ALIAS[norm(n)]=n;});
-  LINE.alias.forEach(function(a){ALIAS[a[0]]=a[1];});
-  ALIAS[norm("Kings Cross")]=S[KX]?KX:undefined; if(!S[KX])delete ALIAS["kings cross"];
-  ALIAS_KEYS=Object.keys(ALIAS).sort(function(a,b){return b.length-a.length;});
-}
-function findAll(text){
-  var t=" "+norm(text)+" ", out=[];
-  ALIAS_KEYS.forEach(function(k){
-    var i=t.indexOf(" "+k+" ");
-    if(i>=0){out.push({pos:i,st:ALIAS[k]});t=t.slice(0,i+1)+k.replace(/./g,"#")+t.slice(i+1+k.length);}
-  });
-  return out.sort(function(a,b){return a.pos-b.pos;}).map(function(o){return o.st;});
-}
-function stationFrom(name){if(!name)return null;if(LINE.raw){var rr=LINE.raw(String(name));if(rr)return rr;}var n=norm(name);if(ALIAS[n])return ALIAS[n];var f=findAll(name);return f.length?f[0]:null;}
-function parseLoc(loc){
-  var n=norm(loc), kind="other";
-  if(/^between/.test(n))kind="between";
-  else if(/^at /.test(n))kind="at";
-  else if(/^(approaching|near|arriving)/.test(n))kind="approaching";
-  else if(/^(left|departed|departing)/.test(n))kind="left";
-  return {kind:kind,found:findAll(loc)};
-}
-
-/* ---------- Turning predictions into trains ---------- */
-var raw=[], trains=new Map(), fetchedAt=0;
-function wordIdx(p){ // direction from the platform name: 0, 1 or -1 if unknown
-  if(LINE.dirOf&&p.naptanId&&(p.naptanId in LINE.dirOf))return LINE.dirOf[p.naptanId];
-  var pl=(String(p.platformName||"")+" "+String(p.direction||"")).toLowerCase(), w=LINE.words||[[LINE.dirs[0].toLowerCase(),0],[LINE.dirs[1].toLowerCase(),1]];
-  for(var i=0;i<w.length;i++)if(pl.indexOf(w[i][0])>=0)return w[i][1];
-  return -1;
-}
-function awayOf(p,next,dest){
-  if(LINE.dirOf&&p.naptanId&&(p.naptanId in LINE.dirOf))return LINE.dirOf[p.naptanId]===0;
-  if(dest&&next&&dest!==next&&NH[next][dest])return DEPTH[NH[next][dest]]>DEPTH[next];
-  var w=wordIdx(p); if(w>=0)return w===0;
-  if(dest&&dest===next)return DEPTH[next]>MAXD/2;
-  return true;
-}
-/* Lines with a "hub" (the Weaver's Liverpool Street) count direction 0 as heading towards the hub and
-   direction 1 as heading away, whichever branch the train is on. Other lines use the platform or map direction. */
-function hubDist1(a,h){if(!a||!S[a]||!S[h])return null;var n=0,c=a;while(c&&c!==h&&n<200){c=NH[c][h];n++;}return c===h?n:null;}
-function hubDist(a){var hs=[].concat(LINE.hub),best=null;hs.forEach(function(h){var d=hubDist1(a,h);if(d!=null&&(best==null||d<best))best=d;});return best;}
-function isHub(a){return [].concat(LINE.hub).indexOf(a)>=0;}
-/* "seenPrev" is the station the train has just left, read from its reported location; when we know it,
-   the direction of travel is simply whether the train is getting nearer the hub end or further from it. */
-/* Lines with a "core" (the Central's Bank) work out direction from which side of the core the train is on
-   and whether it is moving away from the core or towards it. coreSide is any station on the direction-0 side. */
-function coreDir(a,b){
-  var c=LINE.core,da=hubDist1(a,c),db=hubDist1(b,c);if(da==null||db==null||da===db)return -1;
-  var far=db>da?b:a, side0=(hubDist1(far,LINE.coreSide)-hubDist1(c,LINE.coreSide))<(hubDist1(far,LINE.coreOther)-hubDist1(c,LINE.coreOther));
-  return (db>da)===side0?0:1;
-}
-function dirFor(p,next,dest,away,seenPrev){
-  if(LINE.core&&next){var r=seenPrev&&seenPrev!==next?coreDir(seenPrev,next):-1;if(r<0&&dest&&dest!==next)r=coreDir(next,dest);if(r>=0)return r;}
-  if(LINE.hub&&next&&seenPrev&&seenPrev!==next){var x=hubDist(seenPrev),y=hubDist(next);if(x!=null&&y!=null&&x!==y)return y<x?0:1;}
-  if(LINE.hub&&next&&dest&&dest!==next){var a=hubDist(next),b=hubDist(dest);if(a!=null&&b!=null&&a!==b)return b<a?0:1;}
-  if(LINE.hub&&dest&&isHub(dest))return 0;
-  return labelOf(p,away);
-}
-function labelOf(p,away){var w=wordIdx(p);return w>=0?w:(away?0:1);}
-function defaultPrev(next,dest,away){
-  var hop=(dest&&dest!==next)?NH[next][dest]:null;
-  var c=NB[next].filter(function(n){return n!==hop;});
-  var pref=c.filter(function(n){return away?DEPTH[n]<DEPTH[next]:DEPTH[n]>DEPTH[next];});
-  return pref[0]||null;
-}
-function makeTrain(key,p){
-  var next=p._st, dest=p._dest, away=awayOf(p,next,dest), L=parseLoc(p.currentLocation||"");
-  if(p._hint)L.found=L.found.map(function(x){return fixSt(x,p._hint);});
-  var tw=LINE.twins||{}, same=function(a,b){return a===b||tw[a]===b;};
-  var prev=null, mode="move", others=L.found.filter(function(s){return !same(s,next);});
-  if(L.kind==="at"){ if(!L.found.length||same(L.found[0],next))mode="at"; else {prev=L.found[0];mode="atprev";} }
-  else if(L.kind==="approaching"&&same(L.found[0],next)&&p.timeToStation<45){mode="at";}
-  else if(others.length)prev=others[0];
-  if(prev&&NB[next].indexOf(prev)<0&&tw[prev]&&NB[next].indexOf(tw[prev])>=0)prev=tw[prev];
-  if(prev&&NB[next].indexOf(prev)<0&&tw[next]&&NB[tw[next]].indexOf(prev)>=0)next=tw[next];
-  if(prev&&NB[next].indexOf(prev)<0){prev=null;if(mode==="atprev")mode="move";}
-  var seenPrev=prev;
-  if(!prev)prev=defaultPrev(next,dest,away);
-  return {key:key,away:away,dir:dirFor(p,next,dest,away,seenPrev),next:next,prev:prev,tts:p.timeToStation,mode:mode,
-    seg:mode==="atprev"?Math.max(p.timeToStation,90):SEG_SECS,
-    dest:dest,destRaw:p.destinationName||p.towards||"",loc:p.currentLocation||"",op:p.operator||"",
-    late:p.lateMins==null?null:p.lateMins,delayed:!!p.delayed,reason:p.delayReason||""};
-}
-function routeHint(p,others){
-  var t=String((p.towards||"")+" "+(p.destinationName||"")).toLowerCase();
-  if(/\bcx\b|charing/.test(t))return "cx";
-  if(/\bbank\b/.test(t)&&!/^bank\b/.test(norm(p.destinationName)))return "bank";
-  if(LINE.branch&&others)for(var i=0;i<others.length;i++){
-    var o=stationFrom(others[i].stationName);
-    if(LINE.branch.cx.indexOf(o)>=0)return "cx";
-    if(LINE.branch.bank.indexOf(o)>=0)return "bank";
-  }
-  return "";
-}
-function fixSt(st,hint){return (st&&LINE.split&&LINE.split[st]&&hint)?LINE.split[st][hint]:st;}
-/* Feeds with neither train numbers nor locations (e.g. the DLR): rebuild trains from arrival times.
-   For each destination, a train whose next stop is S is one predicted at S that is not the same train
-   still to pass the station before S. Predictions at the previous station(s) are matched, earliest first,
-   to the next later prediction at S; whatever is left over at S is a train already past the previous station. */
-function inferTrains(list,best){
-  if(!list.length)return;
-  var groups={};
-  list.forEach(function(p){var d=p._dest||norm(p.destinationName||p.towards)||"?";var k=d+"|"+wordIdx(p);(groups[k]=groups[k]||[]).push(p);});
-  Object.keys(groups).forEach(function(k){
-    var at={};
-    groups[k].forEach(function(p){(at[p._st]=at[p._st]||[]).push(p);});
-    Object.keys(at).forEach(function(S){
-      var here=at[S].slice().sort(function(a,b){return a.timeToStation-b.timeToStation;});
-      var dest=here[0]._dest, hop=(dest&&dest!==S&&NH[S])?NH[S][dest]:null;
-      var before=[];
-      (NB[S]||[]).forEach(function(n){if(n!==hop&&at[n])before=before.concat(at[n]);});
-      before.sort(function(a,b){return a.timeToStation-b.timeToStation;});
-      var used=new Array(here.length);
-      before.forEach(function(q){
-        for(var i=0;i<here.length;i++)if(!used[i]&&here[i].timeToStation>q.timeToStation+40){used[i]=true;break;}
-      });
-      here.forEach(function(p,i){if(!used[i]&&p.timeToStation<900)best.set("~"+k+"|"+S+"|"+i,p);});
-    });
-  });
-}
-function ingest(list,at){
-  raw=[];var best=new Map(), byV={}, anon=[];
-  if(LINE.split)list.forEach(function(p){var k=String(p.vehicleId||"").trim();if(k&&!/^0+$/.test(k))(byV[k]=byV[k]||[]).push(p);});
-  list.forEach(function(p){
-    if(!p||p.type)return;   /* messages and cancellations travel in the same list */
-    var st=(LINE.idMap&&p.naptanId&&LINE.idMap[p.naptanId])||stationFrom(p.stationName); if(!st)return;
-    if(LINE.split){p._hint=routeHint(p,byV[String(p.vehicleId||"").trim()]);st=fixSt(st,p._hint);}
-    p._st=st; p._dest=stationFrom(p.destinationName||p.towards||""); raw.push(p);
-    var key=String(p.vehicleId||"").trim();
-    if(!key||/^0+$/.test(key)){
-      if(!p.currentLocation){anon.push(p);return;}
-      key="~"+norm(p.destinationName||p.towards)+"|"+wordIdx(p)+"|"+norm(p.currentLocation);
-    }
-    var b=best.get(key); if(!b||p.timeToStation<b.timeToStation)best.set(key,p);
-  });
-  inferTrains(anon,best);
-  trains=new Map(); best.forEach(function(p,key){trains.set(key,makeTrain(key,p));});
-  fetchedAt=at;
-}
-
-/* ---------- Layout ---------- */
-var svg=document.getElementById("map"), box=document.getElementById("mapbox"), NS="http://www.w3.org/2000/svg";
-var LY=null, trainLayer=null, gTrains=new Map(), selTrain=null, selStn=null;
-function layout(){
-  var w=box.clientWidth, up=new Set(LINE.labelUp), horiz=w>=860||!!LINE.forceH, ov=(horiz?LINE.hpos:LINE.vpos)||{};
-  var U=function(n){return ov[n]?ov[n][0]-minU0:S[n].u;}, V=function(n){return ov[n]?ov[n][1]:S[n].v;};
-  var maxU=1, vmin=0, vmax=0;
-  ORDER.forEach(function(n){maxU=Math.max(maxU,U(n));vmin=Math.min(vmin,V(n));vmax=Math.max(vmax,V(n));});
-  if(horiz){
-    var W=Math.max(LINE.forceH&&w<860?LINE.forceH:860,w-2,LINE.minW||0), xR=W-125, xL=34, sp=(xR-xL)/maxU, rh=LINE.hrow||64, ty=(LINE.htop||138)+vmax*rh, fl=!!LINE.flip;
-    return {mode:"h",W:W,H:Math.round(ty-vmin*rh+(vmin<0?120:40)),sw:5,
-      pt:function(n){return {x:fl?xL+U(n)*sp:xR-U(n)*sp,y:ty-V(n)*rh};},
-      side:function(n){if(LINE.labelDown&&LINE.labelDown.indexOf(n)>=0)return 1;return (V(n)<0.5&&V(n)!==0&&!up.has(n))?1:-1;}};
-  }
-  var cx=LINE.vcx||(vmin<0?150:110);
-  return {mode:"v",W:LINE.vw||360,H:28+maxU*24+28,sw:6,
-    pt:function(n){return {x:cx+V(n)*32,y:28+U(n)*24};},
-    side:function(n){return V(n)<0?-1:1;}};
-}
-function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
-function drawMap(){
-  LY=layout(); svg.innerHTML=""; gTrains.clear();
-  svg.setAttribute("viewBox","0 0 "+LY.W+" "+LY.H); svg.setAttribute("class",LY.mode);
-  svg.style.width=(LY.mode==="h"&&LY.W>box.clientWidth+4)?LY.W+"px":"";
-  svg.style.maxWidth=svg.style.width?"none":"";
-  document.getElementById("swipe").hidden=!svg.style.width;
-  svg.setAttribute("aria-label",LINE.bus?LINE.name+" route strip map with live bus positions":LINE.name+" line strip map with live train positions");
-  var lines=el("g",{},svg);
-  if(LINE.casing)EDGES.forEach(function(e){var a=LY.pt(e[0]),b=LY.pt(e[1]);el("path",{"class":"case","stroke-width":LY.sw+2.5,d:"M"+a.x+","+a.y+"L"+b.x+","+b.y},lines);});
-  EDGES.forEach(function(e){var a=LY.pt(e[0]),b=LY.pt(e[1]);el("path",{"class":"seg","stroke-width":LY.sw,d:"M"+a.x+","+a.y+"L"+b.x+","+b.y},lines);});
-  var stns=el("g",{},svg);
-  ORDER.forEach(function(n){
-    var p=LY.pt(n), sd=LY.side(n), g=el("g",{"class":"stn"+(n===selStn?" sel":""),"data-stn":n,tabindex:"0",role:"button","aria-label":short(n)+" arrivals"},stns);
-    var ic=IC.has(n), lbl;
-    if(LY.mode==="v"){
-      el("rect",{"class":"hit",x:sd>0?p.x-12:p.x-130,y:p.y-11,width:142,height:22},g);
-      if(ic)el("circle",{"class":"ic",cx:p.x,cy:p.y,r:5.5},g);
-      else{if(LINE.casing)el("line",{"class":"case","stroke-width":5,x1:p.x,y1:p.y,x2:p.x+sd*8,y2:p.y},g);el("line",{"class":"tick","stroke-width":3,x1:p.x,y1:p.y,x2:p.x+sd*7,y2:p.y},g);}
-      lbl=el("text",{"class":"lbl"+(ic?" ic-l":""),x:p.x+sd*20,y:p.y+4,"text-anchor":sd>0?"start":"end"},g);
-    }else{
-      el("circle",{"class":"hit",cx:p.x,cy:p.y,r:12},g);
-      if(ic)el("circle",{"class":"ic",cx:p.x,cy:p.y,r:5},g);
-      else{if(LINE.casing)el("line",{"class":"case","stroke-width":5,x1:p.x,y1:p.y,x2:p.x,y2:p.y+sd*8},g);el("line",{"class":"tick","stroke-width":3,x1:p.x,y1:p.y,x2:p.x,y2:p.y+sd*7},g);}
-      var lf=(LINE.labelFlat||{})[n];
-      if(lf){   /* level label, for stations at a crossing where a slanted one would sit on the line */
-        lbl=el("text",{"class":"lbl"+(ic?" ic-l":""),x:p.x+lf[0],y:p.y+lf[1],"text-anchor":lf[2]||"start"},g);
-        lbl.textContent=short(n); return;
-      }
-      var le=(LINE.labelEnd||{})[n];
-      if(le){   /* label below-left of the station, reading up towards it and ending at it */
-        lx=p.x+le[0]; ly=p.y+le[1];
-        lbl=el("text",{"class":"lbl"+(ic?" ic-l":""),x:lx,y:ly,"text-anchor":"end",transform:"rotate(-45 "+lx+" "+ly+")",dy:"0.35em"},g);
-        lbl.textContent=short(n); return;
-      }
-      var lo=(LINE.labelOff||{})[n], lx=p.x+(lo?lo[0]:3), ly=p.y+(lo?lo[1]:sd*17);
-      lbl=el("text",{"class":"lbl"+(ic?" ic-l":""),x:lx,y:ly,transform:"rotate("+(sd<0?-45:45)+" "+lx+" "+ly+")"},g);
-      if(sd>0)lbl.setAttribute("dy","0.7em");
-    }
-    var tx=short(n); if(LY.mode==="h"&&LINE.maxLbl&&tx.length>LINE.maxLbl){tx=tx.slice(0,LINE.maxLbl-1).trim()+"…";el("title",{},lbl).textContent=short(n);lbl.appendChild(document.createTextNode(tx));}else lbl.textContent=tx;
-  });
-  trainLayer=el("g",{"class":"trains"},svg);
-  render(true);
-}
-
-/* ---------- Placing trains ---------- */
-function heading(t){
-  var B=LY.pt(t.next);
-  if(t.prev){var A=LY.pt(t.prev);return [B.x-A.x,B.y-A.y];}
-  var fwd=t.away?S[t.next].children[0]:S[t.next].parent;
-  if(fwd){var F=LY.pt(fwd);return [F.x-B.x,F.y-B.y];}
-  var back=t.away?S[t.next].parent:S[t.next].children[0];
-  if(back){var K=LY.pt(back);return [B.x-K.x,B.y-K.y];}
-  return [1,0];
-}
-function trainGeom(t,now){
-  var tts=Math.max(0,t.tts-(now-fetchedAt)/1000), p;
-  if(t.mode==="at"||tts<12||!t.prev)p=1;
-  else p=Math.min(0.94,Math.max(t.mode==="atprev"?0:0.08,1-tts/t.seg));
-  var B=LY.pt(t.next), A=t.prev?LY.pt(t.prev):B, h=heading(t), len=Math.hypot(h[0],h[1])||1, hx=h[0]/len, hy=h[1]/len;
-  // trains run on the left: offset to the left of the direction of travel
-  var x=A.x+(B.x-A.x)*p+hy*OFF, y=A.y+(B.y-A.y)*p-hx*OFF;
-  return {x:x,y:y,a:Math.atan2(hy,hx)*180/Math.PI};
-}
-/* Lines that colour London-bound trains by where they finish (the Hadley Wood line) */
-function destClass(t){
-  var d=t.dir===(LINE.destDir||0)?LINE.destColours:LINE.destColoursOther;
-  if(!d)return "";
-  /* places off the strip (Stevenage, say) are matched by the name National Rail gives */
-  var nm=t.dest||(t.destRaw?t.destRaw.replace(/ (Underground|DLR|Rail) Station/i,""):"");
-  var k=nm&&d[nm]?d[nm]:d._other;
-  return k?" "+k:"";
-}
-
-function render(fresh){
-  if(!LY||!trainLayer)return;
-  var now=Date.now(), seen=new Set(), n=[0,0];
-  trains.forEach(function(t,key){
-    seen.add(key); n[t.dir]++;
-    var g=gTrains.get(key), isNew=!g;
-    if(isNew){
-      g=el("g",{"class":"train fresh","data-train":key,tabindex:"0",role:"button"},trainLayer);
-      el("circle",{"class":"hit",r:11},g);
-      el("path",{d:"M-7,-3.5 L3,-3.5 L7,0 L3,3.5 L-7,3.5 Z"},g);
-      gTrains.set(key,g);
-    }
-    var gm=trainGeom(t,now);
-    g.setAttribute("class","train "+(t.dir===0?"w":"e")+destClass(t)+(t.delayed?" late":"")+(key===selTrain?" sel":"")+((isNew||fresh)?" fresh":""));
-    g.setAttribute("aria-label",(LINE.bus?"Bus to ":"Train to ")+destName(t)+", next stop "+short(t.next));
-    g.style.transform="translate("+gm.x.toFixed(1)+"px,"+gm.y.toFixed(1)+"px) rotate("+gm.a.toFixed(0)+"deg)";
-    if(isNew||fresh){void g.getBoundingClientRect();requestAnimationFrame(function(){g.classList.remove("fresh");});}
-  });
-  gTrains.forEach(function(g,key){if(!seen.has(key)){g.remove();gTrains.delete(key);}});
-  if(selTrain&&!trains.has(selTrain))closeSheet();
-  showLoading();
-  document.getElementById("counts").textContent=trains.size?(n[0]+" "+LINE.dirs[0].toLowerCase()+" · "+n[1]+" "+LINE.dirs[1].toLowerCase()):"";
-  document.getElementById("updated").textContent=fetchedAt?"Updated "+new Date(fetchedAt).toLocaleTimeString("en-GB"):"";
-  if(!sheet.hidden)refreshSheet();
-}
-
-/* ---------- Details sheet ---------- */
-var sheet=document.getElementById("sheet"), card=document.getElementById("card");
-/* Wikipedia links for stations (Central line first). Uses Wikipedia's "go" search: it opens the article when the
-   title exists (redirects included) and shows the closest results otherwise. Stations whose article has another name are listed. */
-var WIKI_TITLES={"Bank":"Bank and Monument stations","Stratford":"Stratford station","Liverpool Street":"Liverpool Street station",
-  "Bond Street":"Bond Street station","Ealing Broadway":"Ealing Broadway station","West Ruislip":"West Ruislip station",
-  "South Ruislip":"South Ruislip station","Greenford":"Greenford station","St. Paul's":"St Paul's tube station",
-  "Shepherd's Bush":"Shepherd's Bush tube station (Central line)"};
-function wikiLink(st){
-  if(!LINE.wiki||!st)return "";
-  var t=WIKI_TITLES[st]||(short(st)+" tube station");
-  var url="https://en.wikipedia.org/wiki/Special:Search?go=Go&search="+encodeURIComponent(t);
-  return '<a class="wiki" id="wiki" href="'+url+'" target="_blank" rel="noopener">About '+esc(short(st))+' station on Wikipedia <span aria-hidden="true">↗</span></a>';
-}
-function destName(t){return (t.dest&&!LINE.bus)?short(t.dest):(t.destRaw?t.destRaw.replace(/ (Underground|DLR|Rail) Station/i,""):(t.dest?short(t.dest):(LINE.bus?"Check front of bus":"Check front of train")));}
-function mins(s){var m=Math.round(s/60);return s<30?"Due":(m<1?"1 min":m+" min");}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function refreshSheet(){
-  var el=(Date.now()-fetchedAt)/1000, h="";
-  if(selTrain&&trains.has(selTrain)){
-    var t=trains.get(selTrain), tts=Math.max(0,t.tts-el);
-    h='<div class="hd"><div><h2>'+(LINE.bus?'Bus to ':(t.op?esc(t.op)+' to ':'Train to '))+esc(destName(t))+'</h2><div class="sub">'+LINE.dirs[t.dir]+(t.key.charAt(0)==="~"?"":(LINE.bus?' · bus ':' · train ')+esc(t.key))+'</div></div><button class="x" data-close aria-label="Close">×</button></div>'+
-      '<dl class="kv"><dt>Next stop</dt><dd><b>'+esc(short(t.next))+'</b> · '+mins(tts)+'</dd>'+
-      (t.loc?'<dt>Reported</dt><dd>'+esc(t.loc)+'</dd>':'')+
-      (t.delayed?'<dt>Running</dt><dd class="lateTxt">'+(t.late?t.late+' min late':'late')+(t.reason?'. '+esc(t.reason.charAt(0).toUpperCase()+t.reason.slice(1)):'')+'</dd>':'')+'</dl>';
-  }else if(selStn&&S[selStn]){
-    var list=raw.filter(function(p){return p._st===selStn;}).map(function(p){
-      var t=trains.get(String(p.vehicleId||"").trim());
-      return {tts:Math.max(0,p.timeToStation-el),dest:p._dest?short(p._dest):String(p.destinationName||p.towards||(LINE.bus?"Check front of bus":"Check front of train")).replace(/ (Underground|DLR|Rail) Station/i,""),dir:t?t.dir:dirFor(p,p._st,p._dest,awayOf(p,p._st,p._dest))};
-    }).sort(function(a,b){return a.tts-b.tts;});
-    var grp=function(d){
-      var r=list.filter(function(x){return x.dir===d;}).slice(0,4);
-      return '<div class="dirgrp"><h3>'+LINE.dirs[d]+'</h3>'+(r.length?r.map(function(x){return '<div class="row"><span>'+esc(x.dest)+'</span><b>'+mins(x.tts)+'</b></div>';}).join(""):'<div class="empty">'+(LINE.bus?'No buses listed':'No trains listed')+'</div>')+'</div>';
+export default {
+  async fetch(request, env, ctx) {
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Content-Type": "application/json; charset=utf-8",
     };
-    h='<div class="hd"><div><h2>'+esc(short(selStn))+'</h2><div class="sub">'+(LINE.bus?'Next buses on route '+esc(LINE.btn):'Next '+esc(LINE.name)+' line trains')+'</div></div><button class="x" data-close aria-label="Close">×</button></div>'+
-      '<div class="rows">'+grp(0)+grp(1)+cancelGrp(selStn)+'</div>'+wikiLink(selStn);
-  }else{closeSheet();return;}
-  card.innerHTML=h;
-}
-/* Cancelled trains at a station (Hadley Wood line), soonest first */
-function cancelGrp(st){
-  if(!LINE.rail||!railCancels.length)return "";
-  var r=railCancels.filter(function(c){return (LINE.idMap[c.naptanId]||stationFrom(c.stationName))===st;})
-    .sort(function(a,b){return a.sched<b.sched?-1:1;}).slice(0,4);
-  if(!r.length)return "";
-  return '<div class="dirgrp cancelled"><h3>Cancelled</h3>'+r.map(function(c){
-    var why=c.reason?String(c.reason).replace(/^this train has been cancelled /i,""):"";
-    return '<div class="row"><span><s>'+esc(c.sched)+' '+esc(c.destinationName)+'</s>'+(why?'<small>'+esc(why.charAt(0).toUpperCase()+why.slice(1))+'</small>':'')+'</span><b>Cancelled</b></div>';
-  }).join("")+'</div>';
-}
-function openSheet(){sheet.hidden=false;refreshSheet();}
-function closeSheet(){selTrain=null;selStn=null;sheet.hidden=true;markSel();}
-function markSel(){
-  gTrains.forEach(function(g,k){g.classList.toggle("sel",k===selTrain);});
-  svg.querySelectorAll(".stn").forEach(function(g){g.classList.toggle("sel",g.getAttribute("data-stn")===selStn);});
-}
-function pick(target){
-  var tg=target.closest("[data-train]"), sg=target.closest("[data-stn]");
-  if(tg){selTrain=tg.getAttribute("data-train");selStn=null;}
-  else if(sg){selStn=sg.getAttribute("data-stn");selTrain=null;}
-  else return;
-  markSel();openSheet();
-}
-svg.addEventListener("click",function(e){pick(e.target);});
-svg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target);}});
-card.addEventListener("click",function(e){if(e.target.closest("[data-close]"))closeSheet();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden)closeSheet();});
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+    if (!env.RDM_KEY) return new Response(JSON.stringify({ error: "RDM_KEY secret is not set" }), { status: 500, headers: cors });
 
-/* ---------- Demo simulation (used only when TfL can't be reached) ---------- */
-function pathBetween(a,b){var out=[a],c=a,guard=0;while(c!==b&&guard++<200){c=NH[c][b];if(!c)break;out.push(c);}return out;}
-function makeSim(){
-  var seed=20261022; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
-  var SPEED=1/105, list=[], id=301, t0=Date.now();
-  (LINE.sim||[]).forEach(function(r){
-    var pts=[r[0]].concat(r[3]||[]).concat([r[1]]), p=[r[0]];
-    for(var q=1;q<pts.length;q++)p=p.concat(pathBetween(pts[q-1],pts[q]).slice(1));
-    var L=p.length-1, fwd=(r[3]&&r[3].length)?0:(DEPTH[r[1]]>DEPTH[r[0]]?0:1);
-    for(var i=0;i<r[2];i++){var idx=Math.round(rnd()*L*4)/4, w=rnd()<0.5;list.push({id:String(id++),p:p,L:L,fwd:fwd,ph:w?idx:2*L-idx,via:p.indexOf("Warren Street")>=0?"CX":(p.indexOf("Moorgate")>=0?"Bank":"")});}
-  });
-  function nm(n){return n+" Underground Station";}
-  return function(now){
-    var out=[], d=(now-t0)/1000*SPEED;
-    list.forEach(function(t){
-      var ph=(t.ph+d)%(2*t.L), W=ph<=t.L, idx=W?ph:2*t.L-ph, r=Math.round(idx), atS=Math.abs(idx-r)<0.06;
-      var dest=W?t.p[t.L]:t.p[0], plat=LINE.dirs[W?t.fwd:1-t.fwd]+" - Platform "+(W?1:2), loc;
-      if(atS)loc="At "+short(t.p[r])+" Platform "+(W?1:2);
-      else loc="Between "+short(t.p[W?Math.floor(idx):Math.ceil(idx)])+" and "+short(t.p[W?Math.ceil(idx):Math.floor(idx)]);
-      var start=atS?r:(W?Math.ceil(idx):Math.floor(idx));
-      for(var k=0;k<5;k++){var j=W?start+k:start-k;if(j<0||j>t.L)break;
-        out.push({vehicleId:t.id,stationName:nm(t.p[j]),destinationName:nm(dest),towards:t.via?dest+" via "+t.via:dest,platformName:plat,currentLocation:loc,timeToStation:Math.round(Math.abs(j-idx)/SPEED)});}
-    });
-    return out;
-  };
-}
-
-/* ---------- Polling ---------- */
-/* Simulated trains are only for previews that can never reach TfL, never on the real site. */
-var DEMO_OK=!/(^|\.)trent-park\.org$|github\.io$/i.test(location.hostname);
-function showLoading(){
-  var box=document.getElementById("loading"); if(!box)return;
-  var waiting=!fetchedAt&&!demo&&!(LINE&&LINE.bus&&!LINE.stations.length&&!document.getElementById("busnote").hidden);
-  box.hidden=!waiting;
-  var isBus=!!(LINE&&LINE.bus);
-  document.getElementById("riderTrain").setAttribute("visibility",isBus?"hidden":"visible");
-  document.getElementById("riderBus").removeAttribute("hidden");
-  document.getElementById("riderBus").setAttribute("visibility",isBus?"visible":"hidden");
-  if(waiting){
-    var what=LINE&&LINE.bus?"buses":"trains";
-    document.getElementById("loadtext").textContent=failCount>0?"TfL is slow to answer. Still trying…":(LINE&&LINE.bus&&!LINE.stations.length?"Loading the route from TfL…":"Loading "+what+" from TfL…");
-  }
-}
-var everOk=false, failCount=0, demo=/demo/.test(location.hash), sim=null, gen=0, statusEl=document.getElementById("status");
-function api(path){if(path==="Arrivals"&&LINE.arrUrl)return LINE.arrUrl;return "https://api.tfl.gov.uk/Line/"+(LINE.statusId||LINE.api||LINE_ID)+"/"+path;}
-function setStatus(text,cls){statusEl.textContent=text;statusEl.className="pill "+(cls||"");}
-function getJSON(url,ms){
-  var ac=new AbortController(), to=setTimeout(function(){ac.abort();},ms||10000);
-  return fetch(url,{signal:ac.signal,cache:"no-store"}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
-}
-function enterDemo(){demo=true;sim=makeSim();document.getElementById("demo").hidden=false;setStatus("Demo data","demo");}
-function poll(){
-  if(demo){if(LINE.bus)return;if(!sim)sim=makeSim();ingest(sim(Date.now()),Date.now());render(false);return;}
-  var my=gen;
-  getJSON(api("Arrivals"),LINE.bus?25000:15000).then(function(list){
-    if(my!==gen)return; everOk=true; failCount=0;
-    if(LINE.rail&&Array.isArray(list)){
-      var mm=list.filter(function(x){return x&&x.type==="messages";})[0];
-      railMsgHtml=(mm&&mm.messages||[]).map(function(m){return "<p><b>National Rail:</b> "+esc(m)+"</p>";}).join("");
-      railCancels=list.filter(function(x){return x&&x.type==="cancel";});
-      drawAlert();
+    // Diagnostics: ?raw=FPK shows National Rail's own reply for one board (the key is never included).
+    const raw = new URL(request.url).searchParams.get("raw");
+    if (raw) {
+      if (!/^[A-Z]{3}$/.test(raw)) return new Response(JSON.stringify({ error: "raw must be a 3-letter station code" }), { status: 400, headers: cors });
+      try { return new Response(JSON.stringify(await getBoard({ crs: raw }, env.RDM_KEY), null, 1), { headers: cors }); }
+      catch (e) { return new Response(JSON.stringify({ error: String(e) }), { status: 502, headers: cors }); }
     }
-    if(statusEl.textContent==="Reconnecting"||statusEl.textContent==="Connecting")setStatus("Live","");
-    ingest(list,Date.now());render(false);
-  }).catch(function(){
-    if(my!==gen)return; failCount++;
-    /* Demo mode is only for previews that can never reach TfL: two failures in a row before anything has ever loaded, and never for buses. */
-    if(!everOk&&!LINE.bus&&failCount>=2&&DEMO_OK){enterDemo();poll();return;}
-    setStatus("Reconnecting","warn"); showLoading();
-    if(!fetchedAt||failCount<3)setTimeout(function(){if(my===gen&&!document.hidden)poll();},4000);
-  });
-}
-function pollStatus(){
-  if(demo)return;
-  var my=gen;
-  getJSON(api("Status")).then(function(d){
-    if(my!==gen)return;
-    var all=(d&&d[0]&&d[0].lineStatuses)||[], s=all[0]||{}, sev=s.statusSeverity, txt=s.statusSeverityDescription||"Status unknown";
-    var cls=sev===10?"":(sev>=9?"warn":"bad");
-    setStatus(txt,cls);
-    var seen=new Set(), notes=all.filter(function(x){var r=String(x.reason||"").trim();if(!r||x.statusSeverity===10||seen.has(r))return false;seen.add(r);return true;});
-    statusHtml=notes.map(function(x){var r=String(x.reason).trim(),d=x.statusSeverityDescription||"";
-        r=r.replace(/^[a-z &]+ line:\s*/i,"");
-        var lead=r.toLowerCase().indexOf(d.toLowerCase())===0?"":"<b>"+esc(d)+"</b> ";return "<p>"+lead+esc(r)+"</p>";}).join("");
-    statusBad=cls==="bad";
-    drawAlert();
-  }).catch(function(){});
-}
-/* The disruption banner: TfL's line status plus, on the Hadley Wood line, National Rail's station messages. */
-var statusHtml="", statusBad=false, railMsgHtml="", railCancels=[];
-function drawAlert(){
-  var ab=document.getElementById("alert"), tx=document.getElementById("alertText"), h=statusHtml+railMsgHtml;
-  tx.innerHTML=h; ab.className="alert"+(statusBad?" bad":""); ab.hidden=!h;
+
+    // One shared answer every 30 seconds, whoever asks.
+    const cache = caches.default;
+    const cacheKey = new Request("https://gn-trains.cache/arrivals");
+    const hit = await cache.match(cacheKey);
+    if (hit) return new Response(hit.body, { headers: { ...cors, "X-Cache": "HIT" } });
+
+    let boards;
+    try {
+      boards = await Promise.all(BOARDS.map(b => getBoard(b, env.RDM_KEY).then(j => ({ ...j, _line: b.line, _main: !b.via }))));
+    } catch (e) {
+      return new Response(JSON.stringify({ error: "National Rail did not answer", detail: String(e) }), { status: 502, headers: cors });
+    }
+    const out = toPredictions(boards, londonNowMinutes());
+    const body = JSON.stringify(out);
+    const res = new Response(body, { headers: { ...cors, "Cache-Control": `public, max-age=${CACHE_SECONDS}` } });
+    ctx.waitUntil(cache.put(cacheKey, res.clone()));
+    return new Response(body, { headers: { ...cors, "X-Cache": "MISS" } });
+  },
+};
+
+async function getBoard(b, key) {
+  const url = `${BASE}${b.crs}?numRows=10&timeWindow=120` + (b.via ? `&filterCrs=${b.via}&filterType=from` : "");
+  const r = await fetch(url, { headers: { "x-apikey": key, "Accept": "application/json" } });
+  if (!r.ok) throw new Error(`${b.crs}: HTTP ${r.status}`);
+  return r.json();
 }
 
-/* ---------- Bus routes: stop list from TfL's route sequence ----------
-   The strip is the longest outbound route. Inbound stops (other side of the road) are matched to the
-   outbound stop of the same name; any left over join the nearest matched stop before them. */
-function longestRoute(seq){
-  var best=[]; ((seq&&seq.orderedLineRoutes)||[]).forEach(function(r){if((r.naptanIds||[]).length>best.length)best=r.naptanIds;});
-  return best;
+/* ---------- turning boards into TfL-style predictions ---------- */
+function londonNowMinutes(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(date);
+  const g = t => +parts.find(p => p.type === t).value;
+  return g("hour") * 60 + g("minute") + g("second") / 60;
 }
-function stopNames(seq){
-  var m={}; ((seq&&seq.stopPointSequences)||[]).forEach(function(sq){(sq.stopPoint||[]).forEach(function(sp){if(sp.id)m[sp.id]=sp.name||sp.commonName||sp.id;});});
-  ((seq&&seq.stations)||[]).forEach(function(sp){if(sp.id&&!m[sp.id])m[sp.id]=sp.name||sp.id;});
+const hhmm = s => (typeof s === "string" && /^\d{1,2}:\d{2}$/.test(s)) ? (+s.split(":")[0]) * 60 + (+s.split(":")[1]) : null;
+const pick = (o, ...names) => { for (const n of names) if (o && o[n] != null) return o[n]; return undefined; };
+const list = v => Array.isArray(v) ? v : (v ? [v] : []);
+function isStop(o) { return o && typeof o === "object" && !Array.isArray(o) && ("crs" in o || "Crs" in o) && ("st" in o || "St" in o || "locationName" in o || "LocationName" in o); }
+function points(v) {
+  // previousCallingPoints / subsequentCallingPoints come wrapped in one or two layers
+  // ([{callingPoint:[...]}], {callingPointList:[{callingPoint:[...]}]}, ...). Find the first list of stops, however nested.
+  if (!v) return [];
+  if (Array.isArray(v)) {
+    if (v.length && isStop(v[0])) return v;
+    for (const x of v) { const r = points(x); if (r.length) return r; }
+    return [];
+  }
+  if (typeof v === "object") {
+    if (isStop(v)) return [v];
+    for (const k of Object.keys(v)) { const r = points(v[k]); if (r.length) return r; }
+  }
+  return [];
+}
+
+function routeFor(line, southbound, endCrs, destCrs) {
+  const b = BRANCH[endCrs] ? endCrs : "TL";
+  const trunk = line === "HL" ? HLTRUNK : TRUNK;
+  const r = southbound ? [...trunk, ...BRANCH[b]] : [...BRANCH[b]].reverse().concat([...trunk].reverse());
+  const d = r.indexOf(destCrs);               // stop the route where the train finishes (e.g. Gordon Hill)
+  return d >= 0 ? r.slice(0, d + 1) : r;
+}
+function minsUntil(t, now) {
+  let m = t - now;
+  if (m < -720) m += 1440;
+  if (m > 720) m -= 1440;
   return m;
 }
-var ROUTE_DAYS=7;
-function routeCache(L,save){
-  var k="tube-live-route3-"+L.api;
-  try{
-    if(save){localStorage.setItem(k,JSON.stringify({t:Date.now(),stations:L.stations,idMap:L.idMap,dirOf:L.dirOf,legend:L.legend}));return null;}
-    var c=JSON.parse(localStorage.getItem(k)||"null"); return (c&&c.stations&&c.stations.length>1)?c:null;
-  }catch(e){return null;}
+
+// National Rail gives the same train a different serviceID on each station's board, so a train seen on two
+// boards would show twice. Its destination plus its scheduled arrival time there is the same on every board.
+function trainKey(s, id) {
+  const dest = list(pick(s, "destination", "Destination"))[0] || {};
+  const dc = pick(dest, "crs", "Crs");
+  const cps = points(pick(s, "subsequentCallingPoints", "SubsequentCallingPoints"));
+  const last = cps.filter(c => pick(c, "crs", "Crs") === dc).pop();
+  const st = last ? pick(last, "st", "St") : null;
+  return dc && st ? dc + "@" + st : id;
 }
-function useCached(L,c){L.stations=c.stations;L.idMap=c.idMap;L.dirOf=c.dirOf||null;L.legend=L.legendFix||c.legend;L.ic=[c.stations[0][0],c.stations[c.stations.length-1][0]];L.minW=c.stations.length*L.minStep+180;}
-function loadBusRoute(L,tries){
-  var c=routeCache(L);
-  if(c&&Date.now()-c.t<ROUTE_DAYS*864e5){useCached(L,c);return Promise.resolve();}
-  tries=tries||0;
-  return fetchBusRoute(L).then(function(){routeCache(L,true);}).catch(function(err){
-    if(tries<2)return new Promise(function(res){setTimeout(res,3000);}).then(function(){return loadBusRoute(L,tries+1);});
-    if(c){useCached(L,c);return;}   /* an older saved copy beats nothing */
-    throw err;
-  });
-}
-function fetchBusRoute(L){
-  var base="https://api.tfl.gov.uk/Line/"+L.api+"/Route/Sequence/";
-  return Promise.all([getJSON(base+"outbound",25000),getJSON(base+"inbound",25000).catch(function(){return null;})]).then(function(r){
-    var out=r[0], inb=r[1];
-    /* If we know where "outbound" should end (e.g. the 56 to Whipps Cross) and TfL's sequences are the other way round, swap them. */
-    /* Routes where TfL's outbound/inbound are the opposite of what local riders call them. */
-    if(L.swap&&inb){var t0=out;out=inb;inb=t0;}
-    if(L.outTo&&inb){
-      var endName=function(q){var n=stopNames(q),ids0=longestRoute(q);return norm(n[ids0[ids0.length-1]]||"");};
-      if(endName(out).indexOf(L.outTo)<0&&endName(inb).indexOf(L.outTo)>=0){var tmp=out;out=inb;inb=tmp;}
+function toPredictions(boards, now) {
+  // 1. Gather every sighting of each train: which board, minutes until it leaves there, its later stops.
+  const trains = new Map();
+  const cancelled = new Map();               // serviceID -> scheduled times at the stops we know of
+  for (const board of boards) {
+    const bCrs = pick(board, "crs", "Crs");
+    for (const s of list(pick(board, "trainServices", "TrainServices"))) {
+      const opCode = pick(s, "operatorCode", "OperatorCode") || "GN";
+      if (!OPERATORS[opCode]) continue;
+      const sid = pick(s, "serviceID", "serviceId", "ServiceID");
+      const id = sid ? trainKey(s, sid) : null;
+      if (pick(s, "isCancelled", "IsCancelled")) {       // keep cancelled trains for the station cards
+        if (!id) continue;
+        const dest = list(pick(s, "destination", "Destination"))[0] || {};
+        const orig = list(pick(s, "origin", "Origin"))[0] || {};
+        const c = cancelled.get(id) || { line: board._line, op: OPERATORS[opCode], destName: pick(dest, "locationName", "LocationName") || "",
+          destCrs: pick(dest, "crs", "Crs") || "", origCrs: pick(orig, "crs", "Crs") || "", stops: {}, reason: "" };
+        const std = hhmm(pick(s, "std", "Std"));
+        if (std != null) c.stops[bCrs] = std;
+        for (const cp of points(pick(s, "subsequentCallingPoints", "SubsequentCallingPoints"))) {
+          const st = hhmm(pick(cp, "st", "St")), cc = pick(cp, "crs", "Crs");
+          if (cc && st != null && c.stops[cc] == null) c.stops[cc] = st;
+        }
+        c.reason = c.reason || clean(pick(s, "cancelReason", "CancelReason") || "");
+        cancelled.set(id, c);
+        continue;
+      }
+      const dep = hhmm(pick(s, "etd", "Etd")) ?? hhmm(pick(s, "std", "Std"));
+      if (!id || dep == null) continue;
+      const dest = list(pick(s, "destination", "Destination"))[0] || {};
+      const orig = list(pick(s, "origin", "Origin"))[0] || {};
+      const t = trains.get(id) || { id, line: board._line, op: OPERATORS[opCode], destName: pick(dest, "locationName", "LocationName") || "",
+        destCrs: pick(dest, "crs", "Crs") || "", origCrs: pick(orig, "crs", "Crs") || "", seen: [], later: {} };
+      // How late: expected minus scheduled departure here ("Delayed" = late by an unknown amount).
+      const stdM = hhmm(pick(s, "std", "Std")), etdRaw = pick(s, "etd", "Etd"), etdM = hhmm(etdRaw);
+      let late = (stdM != null && etdM != null) ? minsUntil(etdM, stdM) : null;
+      if (late != null && late < 0) late = 0;
+      const reason = clean(pick(s, "delayReason", "DelayReason") || "");
+      t.seen.push({ crs: bCrs, m: minsUntil(dep, now), late, delayed: etdRaw === "Delayed", reason });
+      for (const c of points(pick(s, "subsequentCallingPoints", "SubsequentCallingPoints"))) {
+        if (pick(c, "isCancelled")) continue;
+        const ct = hhmm(pick(c, "et", "Et")) ?? hhmm(pick(c, "st", "St"));
+        const cc = pick(c, "crs", "Crs");
+        if (cc && ct != null && t.later[cc] == null) t.later[cc] = minsUntil(ct, now);
+      }
+      trains.set(id, t);
     }
-    var on=stopNames(out), ids=longestRoute(out);
-    if(ids.length<2)throw new Error("no route");
-    /* Direction of a bus = which side of the road its stop is on: stops in the strip's own sequence mean heading away from the start (0). */
-    var dirOf={};
-    Object.keys(on).forEach(function(id){dirOf[id]=0;});
-    var stations=[], idMap={}, byName={}, seen={};
-    ids.forEach(function(id,i){
-      var nm=String(on[id]||id).trim(), key=nm;
-      if(seen[key]){seen[key]++;key=nm+" ("+seen[key]+")";}else seen[key]=1;
-      stations.push([key,i,0,i?stations[i-1][0]:null]); idMap[id]=key;
-      if(!byName[norm(nm)])byName[norm(nm)]=key;
-    });
-    Object.keys(on).forEach(function(id){if(!idMap[id]&&byName[norm(on[id])])idMap[id]=byName[norm(on[id])];});
-    if(inb){
-      var inn=stopNames(inb), last=null;
-      longestRoute(inb).forEach(function(id){
-        var hit=idMap[id]||byName[norm(inn[id]||"")];
-        if(hit){idMap[id]=hit;last=hit;} else if(last)idMap[id]=last;
+  }
+  // 2. For each train, pick its route and its nearest sighting, then dead-reckon every stop's time.
+  const out = [];
+  for (const t of trains.values()) {
+    const southbound = !NORTH.has(t.destCrs);
+    const route = routeFor(t.line, southbound, southbound ? t.destCrs : t.origCrs, t.destCrs);
+    const pos = c => route.indexOf(c);
+    const anchors = t.seen.filter(a => pos(a.crs) >= 0).sort((a, b) => pos(a.crs) - pos(b.crs));
+    if (!anchors.length) continue;
+    const A = anchors[0];                       // the station furthest back that it hasn't left yet
+    const reason = A.reason || (t.seen.find(x => x.reason) || {}).reason || "";
+    const ai = pos(A.crs);
+    const eta = new Array(route.length).fill(null);
+    eta[ai] = A.m;
+    for (let i = ai - 1; i >= 0; i--) eta[i] = eta[i + 1] - run(route[i], route[i + 1]);       // walk back
+    for (let i = ai + 1; i < route.length; i++)                                                // walk on
+      eta[i] = t.later[route[i]] != null ? t.later[route[i]] : eta[i - 1] + run(route[i - 1], route[i]);
+    let ni = eta.findIndex(e => e >= -0.25);
+    if (ni < 0) continue;                        // already finished
+    // Not left its starting station yet (e.g. waiting at Welwyn Garden City): still list it on the station cards
+    // further down the line, so they don't look empty, but flag it so the map doesn't draw a train for it.
+    const waiting = ni === 0 && eta[0] > 3;
+    if (waiting && eta[0] > 60) continue;
+    const next = route[ni], prev = ni > 0 ? route[ni - 1] : null;
+    const loc = waiting ? `Waiting to leave ${NAMES[next]}` : prev ? `Between ${NAMES[prev]} and ${NAMES[next]}` : `At ${NAMES[next]}`;
+    for (let i = ni; i < route.length && i < ni + 6; i++) {
+      out.push({
+        vehicleId: "~" + t.id, naptanId: route[i], stationName: NAMES[route[i]],
+        destinationName: t.destName, towards: t.destName,
+        platformName: southbound ? "Southbound" : "Northbound", direction: southbound ? "southbound" : "northbound",
+        currentLocation: loc, timeToStation: Math.max(0, Math.round(eta[i] * 60)), operator: t.op,
+        lateMins: A.late, delayed: A.delayed || (A.late != null && A.late >= 3), delayReason: reason,
+        ...(waiting ? { waiting: true } : {}),
       });
-      Object.keys(inn).forEach(function(id){if(!idMap[id]&&byName[norm(inn[id])])idMap[id]=byName[norm(inn[id])];if(!(id in dirOf))dirOf[id]=1;});
-      var iids=longestRoute(inb); if(iids.length)L._inEnd=inn[iids[iids.length-1]];
     }
-    L.stations=stations; L.idMap=idMap; L.dirOf=dirOf;
-    L.ic=[stations[0][0],stations[stations.length-1][0]];
-    var first=on[ids[0]]||stations[0][0], lastName=on[ids[ids.length-1]]||stations[stations.length-1][0];
-    L.legend=L.legendFix||["to "+lastName,"to "+(L._inEnd||first)];
-    L.minW=stations.length*L.minStep+180;
-  });
-}
-
-/* ---------- Choosing a line ---------- */
-function setLine(id,save){
-  if(!LINES[id])id="piccadilly";
-  gen++; buildNetwork(id);
-  document.body.setAttribute("data-line",id);
-  document.getElementById("h1").innerHTML=LINE.h1?esc(LINE.h1)+" <span>live</span>":esc(LINE.name)+" <span>line live</span>";
-  document.title=(LINE.h1?LINE.h1+" live":LINE.name+" line live")+" | Tube Live";
-  var mode=MODE_OF[id], mlines=MODES.filter(function(m){return m.id===mode;})[0].lines;
-  document.querySelectorAll("#modes button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-mode")===mode));});
-  document.querySelectorAll("#lines button").forEach(function(b){b.hidden=mlines.indexOf(b.getAttribute("data-line"))<0;});
-  document.getElementById("lines").hidden=mlines.length<2||mode==="bus";   /* buses: the search box only */
-  document.getElementById("busfind").hidden=mode!=="bus";
-  if(mode==="bus"&&!BUS_IDS)loadBusList();
-  document.getElementById("lg0").textContent=LINE.dirs[0]+", "+LINE.legend[0];
-  document.getElementById("lg1").textContent=LINE.dirs[1]+", "+LINE.legend[1];
-  document.getElementById("lgi0").style.transform=LINE.flip?"none":"rotate(180deg)";
-  document.getElementById("lgi1").style.transform=LINE.flip?"rotate(180deg)":"none";
-  document.querySelectorAll("#lines button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-line")===id));});
-  trains=new Map(); raw=[]; fetchedAt=0; selTrain=null; selStn=null; sheet.hidden=true;
-  document.getElementById("alert").hidden=true; statusHtml=""; statusBad=false; railMsgHtml=""; railCancels=[];
-  if(demo)sim=makeSim(); else setStatus("Connecting","");
-  try{localStorage.setItem("tube-live-"+mode,id);}catch(e){}
-  if(save){
-    try{localStorage.setItem("tube-live-line",id);}catch(e){}
-    try{history.replaceState(null,"","#"+id);}catch(e){}
   }
-  document.querySelectorAll(".vword").forEach(function(x){x.textContent=LINE.bus?"bus":"train";});
-  var dk=document.getElementById("destkey");
-  dk.hidden=!LINE.destKey;
-  dk.innerHTML=(LINE.destKey||[]).map(function(k,i){if(k[0]==="hdr")return (i?'<span class="dkbr"></span>':'')+'<b class="dkh">'+esc(k[1])+'</b>';
-    return '<span><i style="'+(k[0]==="late"?'background:transparent;border:2px solid #d4351c':'background:'+k[0])+'"></i>'+esc(k[1])+'</span>';}).join("");
-  document.getElementById("srcword").textContent=LINE.rail?"live departure times":"TfL arrival predictions";
-  document.getElementById("attrib").textContent=LINE.rail?"Train data from National Rail (Rail Delivery Group), line status from TfL.":"Powered by TfL Open Data.";
-  document.getElementById("demo").hidden=!demo||!!LINE.bus;
-  document.getElementById("taphint").textContent=LINE.bus?"Tap a bus or a stop for details":"Tap a train or a station for details";
-  document.getElementById("busnote").hidden=true;
-  if(LINE.dynamic&&!LINE.stations.length){
-    var my=gen, L0=LINE;
-    document.getElementById("counts").textContent="Loading the route from TfL…";
-    drawMap();
-    loadBusRoute(L0).then(function(){
-      if(my!==gen)return;
-      buildNetwork(id);
-      document.getElementById("lg0").textContent=LINE.dirs[0]+", "+LINE.legend[0];
-      document.getElementById("lg1").textContent=LINE.dirs[1]+", "+LINE.legend[1];
-      drawMap(); poll(); pollStatus();
-    }).catch(function(){
-      if(my!==gen)return;
-      document.getElementById("counts").textContent="";
-      document.getElementById("busnote").hidden=false;
-      setStatus(demo?"Demo data":"Can't reach TfL",demo?"demo":"warn");
-      if(!demo)setTimeout(function(){if(my===gen)setLine(id,false);},30000);   /* keep trying in the background */
+  // Cancelled trains: their scheduled time at each stop on the strip in the next 90 minutes.
+  const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+  for (const [id, c] of cancelled) {
+    const southbound = !NORTH.has(c.destCrs);
+    const route = routeFor(c.line, southbound, southbound ? c.destCrs : c.origCrs, c.destCrs);
+    const sched = route.map(r => c.stops[r] ?? null);
+    const first = sched.findIndex(v => v != null);
+    if (first < 0) continue;
+    for (let i = first - 1; i >= 0; i--) sched[i] = sched[i + 1] - run(route[i], route[i + 1]);
+    for (let i = first + 1; i < route.length; i++) if (sched[i] == null) sched[i] = sched[i - 1] + run(route[i - 1], route[i]);
+    route.forEach((crs, i) => {
+      const m = minsUntil(sched[i], now);
+      if (m < -2 || m > 90) return;
+      out.push({ type: "cancel", serviceId: id, naptanId: crs, stationName: NAMES[crs], destinationName: c.destName, operator: c.op,
+        direction: southbound ? "southbound" : "northbound", sched: hm(sched[i]), reason: c.reason });
     });
-    return;
   }
-  drawMap(); poll(); pollStatus();
+
+  // Station messages from the Hadley Wood and Enfield Chase boards (the notices shown at the top of National Rail's departure boards).
+  const msgs = [];
+  for (const board of boards) {
+    if (!board._main) continue;          // the Hadley Wood and Enfield Chase boards
+    for (const m of list(pick(board, "nrccMessages", "NrccMessages"))) {
+      const txt = clean(typeof m === "string" ? m : pick(m, "Value", "value", "message") || "");
+      if (txt && !msgs.includes(txt)) msgs.push(txt);
+    }
+  }
+  out.push({ type: "messages", messages: msgs });
+  return out;
 }
-document.getElementById("modes").addEventListener("click",function(e){
-  var b=e.target.closest("button[data-mode]"); if(!b)return;
-  var m=b.getAttribute("data-mode"); if(m===MODE_OF[LINE_ID])return;
-  var mm=MODES.filter(function(x){return x.id===m;})[0], pick=mm.lines[0];
-  try{var last=localStorage.getItem("tube-live-"+m);if(last&&m==="bus"&&/^bus[a-z0-9]+$/.test(last))ensureBus(last.slice(3));if(last&&mm.lines.indexOf(last)>=0)pick=last;}catch(err){}
-  setLine(pick,true);
-});
-document.getElementById("lines").addEventListener("click",function(e){
-  var b=e.target.closest("button[data-line]"); if(b&&b.getAttribute("data-line")!==LINE_ID)setLine(b.getAttribute("data-line"),true);
-});
-
-var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){var m=(box.clientWidth>=860||LINE.forceH)?"h":"v";if(!LY||m!==LY.mode||m==="h")drawMap();},200);});
-var start="piccadilly", hm=(location.hash||"").toLowerCase().replace(/^#/,"").split(/[^a-z0-9-]/)[0];
-if(/^bus[a-z0-9]{1,5}$/.test(hm))ensureBus(hm.slice(3));
-if(LINES[hm])start=hm; else {try{var st=localStorage.getItem("tube-live-line");if(st&&/^bus[a-z0-9]{1,5}$/.test(st))ensureBus(st.slice(3));if(st&&LINES[st])start=st;}catch(e){}}
-if(demo){document.getElementById("demo").hidden=false;setStatus("Demo data","demo");}
-setLine(start,false);
-setInterval(function(){if(!document.hidden)poll();},POLL_MS);
-setInterval(function(){if(!document.hidden)pollStatus();},STATUS_MS);
-setInterval(function(){if(!document.hidden)render(false);},TICK_MS);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)poll();});
-})();
-</script>
-
-<script>
-
-/* ---------- "Save this page": copy/share the link and plain instructions for a home-screen shortcut or bookmark ---------- */
-(function(){
-  var dlg=document.getElementById("savedlg"); if(!dlg)return;
-  var ua=navigator.userAgent||"";
-  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-  var samsung=/SamsungBrowser/.test(ua), android=/Android/.test(ua), mac=/Macintosh|Mac OS X/.test(ua)&&!ios;
-  var HOW={
-    ios:["On an iPhone or iPad (Safari)",["Tap the <b>Share</b> button: the square with an arrow pointing up. It's at the bottom of the screen (at the top on an iPad).",
-         "Scroll down the list and tap <b>Add to Home Screen</b>.","Tap <b>Add</b> in the top corner.",
-         "An icon now sits on your home screen. Tap it any time to come straight back to this page."]],
-    android:["On an Android phone (Chrome)",["Tap the <b>three dots ⋮</b> at the top right of the screen.",
-         "Tap <b>Add to Home screen</b>. (On some phones it says <b>Install app</b>.)","Tap <b>Add</b>, then <b>Add</b> again if asked.",
-         "An icon now sits on your home screen. Tap it any time to come straight back to this page."]],
-    samsung:["On a Samsung phone (Samsung Internet)",["Tap the <b>three lines ☰</b> at the bottom right of the screen.",
-         "Tap <b>Add page to</b>, then <b>Home screen</b>.","Tap <b>Add</b>.",
-         "An icon now sits on your home screen. Tap it any time to come straight back to this page."]],
-    pc:["On a computer",["Press the <b>Ctrl</b> and <b>D</b> keys together"+"<span class=macnote> (on a Mac, press <b>⌘ Cmd</b> and <b>D</b>)</span>.",
-         "A small box appears. Click <b>Done</b>.","Next time, click the star or open your <b>Bookmarks</b> and choose this page."]]
-  };
-  function block(k){var h=HOW[k];return "<h3>"+h[0]+"</h3><ol>"+h[1].map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>";}
-  var mine=ios?"ios":samsung?"samsung":android?"android":"pc";
-  document.getElementById("savehow").innerHTML="<p><b>To keep it on your "+(mine==="pc"?"computer":"phone")+":</b></p>"+block(mine);
-  document.getElementById("saveall").innerHTML=["ios","android","samsung","pc"].filter(function(k){return k!==mine;}).map(block).join("");
-  if(!mac)dlg.querySelectorAll("#savehow .macnote").forEach(function(x){x.remove();});
-  var share=document.getElementById("sharelink");
-  if(navigator.share&&(ios||android))share.hidden=false;
-  function title(){var t=document.getElementById("h1");return t?t.textContent.replace(/\s+live$/,""):"Tube Live";}
-  document.getElementById("savebtn").addEventListener("click",function(){
-    document.getElementById("savewhat").textContent=title();
-    document.getElementById("copymsg").textContent=""; document.getElementById("linkbox").hidden=true;
-    if(dlg.showModal)dlg.showModal(); else dlg.setAttribute("open","");
-    if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"save-click",title:"Save this page",event:true});
-  });
-  document.getElementById("copylink").addEventListener("click",function(){
-    var url=location.href, msg=document.getElementById("copymsg"), box=document.getElementById("linkbox");
-    function shown(){box.value=url;box.hidden=false;box.focus();box.select();msg.textContent="Press and hold (or right-click) the link below and choose Copy.";}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){msg.textContent="Link copied. You can now paste it into an email, a message or your notes.";},shown);
-    else shown();
-  });
-  share.addEventListener("click",function(){navigator.share({title:title()+" live",url:location.href}).catch(function(){});});
-  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});   /* tap outside to close */
-})();
-/* Visit counting (GoatCounter: no cookies, no personal data) */
-window.goatcounter={no_onload:false};
-document.addEventListener("click",function(e){
-  var b=e.target.closest&&e.target.closest("#lines button[data-line]");
-  if(b&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"line-"+b.getAttribute("data-line"),title:b.title||b.textContent,event:true});
-  if(e.target.closest&&e.target.closest('a[href^="https://m25.trent-park.org"]')&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"m25-click",title:"M25 traffic link",event:true});
-  if(e.target.closest&&e.target.closest("#wiki")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"wiki-click",title:"Wikipedia link",event:true});
-  if(e.target.closest&&e.target.closest("#feedback")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"feedback-click",title:"Send feedback",event:true});
-  if(e.target.closest&&e.target.closest("#kofi")&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"kofi-click",title:"Buy me a coffee",event:true});
-});
-/* Public visit total in the header: appears only if "Allow adding visitor counts" is ticked in GoatCounter settings */
-fetch("https://tudormodeller.goatcounter.com/counter/TOTAL.json").then(function(r){return r.ok?r.json():null;}).then(function(d){
-  if(!d||!d.count)return;
-  var m=document.querySelector("header .meta"); if(!m)return;
-  var s=document.createElement("span"); s.id="visits"; s.textContent=d.count+" visits and clicks"; m.appendChild(s);
-}).catch(function(){});
-</script>
-<script data-goatcounter="https://tudormodeller.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body></html>
+// National Rail text can contain HTML links and entities: keep plain text only.
+function clean(s) {
+  return String(s).replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+}
