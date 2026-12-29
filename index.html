@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Tube Live (tube.trent-park.org) by TudorDesigns
-     VERSION 62, 29 December 2026 (Rail: station cards also list trains still waiting to leave their first station; needs the matching gn-trains Worker update).
+     VERSION 63, 29 December 2026 (Tube: stations next to the end of a line show rough "~" times for a train waiting there, e.g. Oakwood for trains at Cockfosters).
      When updating, change the number in both places: here and in the "foot" paragraph.
      Tube (11 lines), Overground (6 lines), DLR, Elizabeth line, Great Northern (via National Rail) and buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with a switch between them; Ko-fi and feedback buttons; find any bus route; Save this page button; home-screen icon (ko-fi.com/tudormodeller); GoatCounter visit tracking (tudormodeller.goatcounter.com).
      Questions, ideas or bugs: https://github.com/MedicalModeller/tube-live/issues -->
@@ -240,7 +240,7 @@ body[data-line="northern"]{--line:#15151a;--head:#15151a}
     <span id="swipe" hidden>Swipe or scroll the map sideways to see it all</span>
   </div>
   <div class="mapwrap"><div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Strip map with live train positions"></svg></div><div class="loading" id="loading" role="status" hidden><svg class="orbit" viewBox="-15 -15 30 30" width="30" height="30" aria-hidden="true"><circle class="track" r="10"/><circle class="sleepers" r="10"/><g class="rider"><g id="riderTrain"><rect x="-7" y="-14" width="14" height="6.5" rx="2.6" class="body"/><rect x="-5" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="-1.3" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="2.4" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/></g><g id="riderBus" hidden><rect x="-7" y="-15.5" width="14" height="8" rx="1.6" class="body"/><rect x="-5.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="-1.5" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="2.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><circle cx="-4" cy="-7.4" r="1.5" class="wheel"/><circle cx="4" cy="-7.4" r="1.5" class="wheel"/></g></g></svg><span id="loadtext">Loading trains from TfL…</span></div></div>
-  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 62, 29 December 2026.</span></p>
+  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 63, 29 December 2026.</span></p>
 </main>
 
 <aside id="sheet" class="sheet" hidden><div class="card" id="card" role="dialog" aria-live="polite"></div></aside>
@@ -801,7 +801,33 @@ function ingest(list,at){
   });
   inferTrains(anon,best);
   trains=new Map(); best.forEach(function(p,key){trains.set(key,makeTrain(key,p));});
+  addTerminusEstimates(best);
   fetchedAt=at;
+}
+
+/* A train waiting at the end of the line (e.g. at Cockfosters) is given a time only for that station; TfL lists it at
+   the next stations once it has left. So the stations just down the line don't look empty, add rough times for the
+   next few stops from the usual journey time. They show on the station cards with "~" and are replaced by TfL's own
+   times as soon as it gives them. They are never drawn as extra trains. */
+var EST_STEP=150;   /* about 2½ minutes between stops near the ends of the lines */
+function addTerminusEstimates(best){
+  if(LINE.rail||LINE.bus)return;
+  best.forEach(function(p,key){
+    if(key.charAt(0)==="~")return;
+    var st=p._st, dest=p._dest;
+    if(!st||!dest||dest===st||!NB[st]||NB[st].length!==1||!NH[st])return;
+    var known=raw.some(function(q){return q!==p&&String(q.vehicleId||"").trim()===key&&q._st!==st;});
+    if(known)return;
+    var cur=st, t=p.timeToStation;
+    for(var k=1;k<=4;k++){
+      cur=NH[cur]&&NH[cur][dest]; if(!cur)break;
+      t+=EST_STEP;
+      var e={}; for(var f in p)e[f]=p[f];
+      e._st=cur; e.stationName=cur; e.naptanId=""; e.timeToStation=t; e.est=true;
+      raw.push(e);
+      if(cur===dest)break;
+    }
+  });
 }
 
 /* ---------- Layout ---------- */
@@ -951,11 +977,11 @@ function refreshSheet(){
   }else if(selStn&&S[selStn]){
     var list=raw.filter(function(p){return p._st===selStn;}).map(function(p){
       var t=trains.get(String(p.vehicleId||"").trim());
-      return {tts:Math.max(0,p.timeToStation-el),dest:p._dest?short(p._dest):String(p.destinationName||p.towards||(LINE.bus?"Check front of bus":"Check front of train")).replace(/ (Underground|DLR|Rail) Station/i,""),dir:t?t.dir:dirFor(p,p._st,p._dest,awayOf(p,p._st,p._dest))};
+      return {est:!!p.est,tts:Math.max(0,p.timeToStation-el),dest:p._dest?short(p._dest):String(p.destinationName||p.towards||(LINE.bus?"Check front of bus":"Check front of train")).replace(/ (Underground|DLR|Rail) Station/i,""),dir:t?t.dir:dirFor(p,p._st,p._dest,awayOf(p,p._st,p._dest))};
     }).sort(function(a,b){return a.tts-b.tts;});
     var grp=function(d){
       var r=list.filter(function(x){return x.dir===d;}).slice(0,4);
-      return '<div class="dirgrp"><h3>'+LINE.dirs[d]+'</h3>'+(r.length?r.map(function(x){return '<div class="row"><span>'+esc(x.dest)+'</span><b>'+mins(x.tts)+'</b></div>';}).join(""):'<div class="empty">'+(LINE.bus?'No buses listed':'No trains listed')+'</div>')+'</div>';
+      return '<div class="dirgrp"><h3>'+LINE.dirs[d]+'</h3>'+(r.length?r.map(function(x){return '<div class="row"><span>'+esc(x.dest)+'</span><b'+(x.est?' title="Estimated: the train has not left the end of the line yet"':'')+'>'+(x.est?'~':'')+mins(x.tts)+'</b></div>';}).join(""):'<div class="empty">'+(LINE.bus?'No buses listed':'No trains listed')+'</div>')+'</div>';
     };
     h='<div class="hd"><div><h2>'+esc(short(selStn))+'</h2><div class="sub">'+(LINE.bus?'Next buses on route '+esc(LINE.btn):'Next '+esc(LINE.name)+' line trains')+'</div></div><button class="x" data-close aria-label="Close">×</button></div>'+
       '<div class="rows">'+grp(0)+grp(1)+cancelGrp(selStn)+'</div>'+wikiLink(selStn);
