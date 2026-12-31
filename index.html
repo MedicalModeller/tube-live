@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Tube Live (tube.trent-park.org) by TudorDesigns
-     VERSION 63, 29 December 2026 (Tube: stations next to the end of a line show rough "~" times for a train waiting there, e.g. Oakwood for trains at Cockfosters).
+     VERSION 64, 30 December 2026 (Refresh button next to the "Updated" time, to fetch the latest trains straight away).
      When updating, change the number in both places: here and in the "foot" paragraph.
      Tube (11 lines), Overground (6 lines), DLR, Elizabeth line, Great Northern (via National Rail) and buses 13, 21, 30, 38, 56, 73, 76, 113, 121, 141, 299, 307, 341, 377, 476 and N91, with a switch between them; Ko-fi and feedback buttons; find any bus route; Save this page button; home-screen icon (ko-fi.com/tudormodeller); GoatCounter visit tracking (tudormodeller.goatcounter.com).
      Questions, ideas or bugs: https://github.com/MedicalModeller/tube-live/issues -->
@@ -36,6 +36,11 @@ header.top{background:var(--head);color:var(--headfg)}
 header.top .wrap{padding-block:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
 h1{margin:0;font-weight:800;font-size:1.45rem;letter-spacing:.01em;text-wrap:balance}
 h1 span{font-weight:400;opacity:.8}
+.refbtn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;background:transparent;color:var(--headfg);font:600 .8rem/1 var(--font);cursor:pointer}
+.refbtn:hover{background:rgba(255,255,255,.15)}.refbtn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+.refbtn[disabled]{opacity:.6;cursor:default}.refbtn .ri{display:inline-block;font-size:1rem}
+.refbtn.spin .ri{animation:refspin .8s linear infinite}@keyframes refspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.refbtn.spin .ri{animation:none}}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.85rem;font-variant-numeric:tabular-nums}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#121835;border-radius:999px;padding:2px 10px 1px;font-weight:600;font-size:.8rem}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,#11793f)}
@@ -208,6 +213,7 @@ body[data-line="northern"]{--line:#15151a;--head:#15151a}
       <span id="status" class="pill">Connecting</span>
       <span id="counts"></span>
       <span id="updated"></span>
+      <button type="button" id="refreshbtn" class="refbtn" title="Check for the latest positions now" aria-label="Refresh now"><span class="ri" aria-hidden="true">↻</span> Refresh</button>
       <a id="kofi" class="kofibtn" href="https://ko-fi.com/O3K529OQJO" target="_blank" rel="noopener" title="Tube Live is free to use. If it helps you, a coffee keeps it going."><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a>
       <a id="feedback" class="fbbtn" href="https://forms.gle/BzYX2rx3Sgv4gb5V9" target="_blank" rel="noopener" title="Spotted a problem or got an idea? Tell us here.">Send feedback</a>
       <button type="button" id="savebtn" class="fbbtn" title="Keep a shortcut to this page on your phone or computer">Save this page</button>
@@ -240,7 +246,7 @@ body[data-line="northern"]{--line:#15151a;--head:#15151a}
     <span id="swipe" hidden>Swipe or scroll the map sideways to see it all</span>
   </div>
   <div class="mapwrap"><div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Strip map with live train positions"></svg></div><div class="loading" id="loading" role="status" hidden><svg class="orbit" viewBox="-15 -15 30 30" width="30" height="30" aria-hidden="true"><circle class="track" r="10"/><circle class="sleepers" r="10"/><g class="rider"><g id="riderTrain"><rect x="-7" y="-14" width="14" height="6.5" rx="2.6" class="body"/><rect x="-5" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="-1.3" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/><rect x="2.4" y="-12.6" width="2.6" height="2.2" rx=".5" class="win"/></g><g id="riderBus" hidden><rect x="-7" y="-15.5" width="14" height="8" rx="1.6" class="body"/><rect x="-5.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="-1.5" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><rect x="2.6" y="-14.3" width="3" height="2.6" rx=".4" class="win"/><circle cx="-4" cy="-7.4" r="1.5" class="wheel"/><circle cx="4" cy="-7.4" r="1.5" class="wheel"/></g></g></svg><span id="loadtext">Loading trains from TfL…</span></div></div>
-  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 63, 29 December 2026.</span></p>
+  <p class="foot">Positions are estimated from <span id="srcword">TfL arrival predictions</span>, so a <span class="vword">train</span> can lag or jump a little between updates. Refreshes every 15 seconds. <span id="attrib">Powered by TfL Open Data.</span> Built by TudorDesigns. Driving instead? See <a href="https://m25.trent-park.org/" style="color:inherit">M25 live</a> for traffic speeds and gantry signs. <span id="version">Version 64, 30 December 2026.</span></p>
 </main>
 
 <aside id="sheet" class="sheet" hidden><div class="card" id="card" role="dialog" aria-live="polite"></div></aside>
@@ -1259,6 +1265,18 @@ if(LINES[hm])start=hm; else {try{var st=localStorage.getItem("tube-live-line");i
 if(demo){document.getElementById("demo").hidden=false;setStatus("Demo data","demo");}
 setLine(start,false);
 setInterval(function(){if(!document.hidden)poll();},POLL_MS);
+/* Refresh button: fetch the latest trains (and line status) straight away, rather than waiting for the next 15-second check. */
+(function(){
+  var b=document.getElementById("refreshbtn"); if(!b)return;
+  b.addEventListener("click",function(){
+    if(b.disabled)return;
+    b.disabled=true; b.classList.add("spin");
+    var before=fetchedAt; poll(); pollStatus();
+    var n=0, wait=setInterval(function(){n++;
+      if(fetchedAt!==before||n>40){clearInterval(wait);b.classList.remove("spin");setTimeout(function(){b.disabled=false;},2000);}
+    },250);
+  });
+})();
 setInterval(function(){if(!document.hidden)pollStatus();},STATUS_MS);
 setInterval(function(){if(!document.hidden)render(false);},TICK_MS);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)poll();});
